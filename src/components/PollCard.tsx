@@ -25,7 +25,6 @@ export default function PollCard({ poll, onUpdate, onDelete }: Props) {
     user?.role === 'ADMIN'
   );
 
-  // Find the winning option id (highest vote count)
   const maxVotes = Math.max(...poll.options.map((o) => o.voteCount), 0);
 
   const handleVote = async (optionId: number) => {
@@ -46,11 +45,11 @@ export default function PollCard({ poll, onUpdate, onDelete }: Props) {
       if (onUpdate) onUpdate(updated);
       triggerNotificationRefresh();
     } catch (err: unknown) {
-      const e = err as { response?: { data?: { msg?: string; details?: string; message?: string } } };
+      const e = err as { response?: { data?: { message?: string; msg?: string; details?: string } } };
       const msg =
-        e?.response?.data?.details ||
-        e?.response?.data?.msg ||
         e?.response?.data?.message ||
+        e?.response?.data?.msg ||
+        e?.response?.data?.details ||
         'Could not cast vote. Please try again.';
       setError(msg);
     } finally {
@@ -75,7 +74,6 @@ export default function PollCard({ poll, onUpdate, onDelete }: Props) {
     setTimeout(() => setCopied(false), 2000);
   };
 
-  // Category badge styling
   const getCategoryClass = (cat: string) => {
     switch (cat?.toLowerCase()) {
       case 'relationships':
@@ -95,13 +93,13 @@ export default function PollCard({ poll, onUpdate, onDelete }: Props) {
   };
 
   return (
-    <div className="relative overflow-hidden rounded-2xl border border-vw-border bg-vw-card p-5 sm:p-6 shadow-sm transition-all duration-200 hover:shadow-md">
-      {/* ── Top Meta Bar ── */}
-      <div className="flex items-center justify-between gap-2 mb-3">
+    <article className="vw-card-interactive relative overflow-hidden p-5 sm:p-6">
+      {/* Top Meta Bar */}
+      <div className="flex items-center justify-between gap-2 mb-3.5">
         <div className="flex items-center gap-2">
           {poll.category && (
             <span
-              className={`rounded-full border px-2.5 py-0.5 text-[11px] font-bold tracking-wide uppercase ${getCategoryClass(
+              className={`rounded-full border px-2.5 py-0.5 text-[10px] font-bold tracking-wider uppercase ${getCategoryClass(
                 poll.category
               )}`}
             >
@@ -109,27 +107,29 @@ export default function PollCard({ poll, onUpdate, onDelete }: Props) {
             </span>
           )}
           {poll.active ? (
-            <span className="flex items-center gap-1 text-[11px] font-medium text-emerald-600 dark:text-emerald-400">
-              <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 animate-pulse" />
+            <span className="flex items-center gap-1.5 text-[11px] font-semibold text-emerald-600 dark:text-emerald-400">
+              <span className="relative flex h-1.5 w-1.5">
+                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
+                <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-emerald-500" />
+              </span>
               Live Vote
             </span>
           ) : (
-            <span className="flex items-center gap-1 rounded-full bg-gray-500/10 border border-gray-400/20 px-2 py-0.5 text-[10px] font-semibold text-gray-500">
-              Poll Ended
+            <span className="rounded-full bg-vw-muted border border-vw-border px-2.5 py-0.5 text-[10px] font-semibold text-vw-textMuted">
+              Ended
             </span>
           )}
         </div>
 
-        {/* Actions (Share & Delete) */}
         <div className="flex items-center gap-1">
           <button
             type="button"
             onClick={handleShare}
             title="Share poll"
-            className="flex h-7 w-7 items-center justify-center rounded-lg text-vw-textMuted hover:bg-vw-muted hover:text-vw-text transition"
+            className="flex h-8 w-8 items-center justify-center rounded-full text-vw-textMuted hover:bg-vw-muted hover:text-vw-text transition active:scale-90"
           >
             {copied ? (
-              <span className="text-[10px] font-bold text-emerald-500">✓</span>
+              <span className="text-xs font-bold text-emerald-500 animate-pop">✓</span>
             ) : (
               <svg className="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path
@@ -147,7 +147,7 @@ export default function PollCard({ poll, onUpdate, onDelete }: Props) {
               type="button"
               onClick={handleDelete}
               title="Delete poll"
-              className="flex h-7 w-7 items-center justify-center rounded-lg text-vw-textMuted hover:bg-rose-50 hover:text-rose-500 dark:hover:bg-rose-950/30 transition"
+              className="flex h-8 w-8 items-center justify-center rounded-full text-vw-textMuted hover:bg-rose-500/10 hover:text-rose-500 transition active:scale-90"
             >
               <svg className="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path
@@ -162,23 +162,22 @@ export default function PollCard({ poll, onUpdate, onDelete }: Props) {
         </div>
       </div>
 
-      {/* ── Poll Question ── */}
-      <h3 className="text-base sm:text-lg font-bold text-vw-text leading-snug mb-4">
+      {/* Poll Question */}
+      <h3 className="font-display text-base sm:text-lg font-bold text-vw-text leading-snug mb-4">
         {poll.question}
       </h3>
 
       {error && (
-        <div className="mb-3 rounded-xl bg-rose-50 p-2 text-xs text-rose-600 dark:bg-rose-950/40 dark:text-rose-300">
+        <div className="mb-3 rounded-2xl border border-rose-500/30 bg-rose-500/10 p-3 text-xs font-medium text-rose-600 dark:text-rose-400">
           {error}
         </div>
       )}
 
-      {/* ── Options List ── */}
+      {/* Options */}
       <div className="space-y-2.5">
         {poll.options.map((opt) => {
           const isUserPick = poll.userVotedOptionId === opt.id;
           const isWinning = maxVotes > 0 && opt.voteCount === maxVotes;
-
           const showMetrics = hasVoted || !poll.active;
 
           return (
@@ -187,34 +186,31 @@ export default function PollCard({ poll, onUpdate, onDelete }: Props) {
               type="button"
               disabled={voting || !poll.active}
               onClick={() => handleVote(opt.id)}
-              className={`group relative w-full overflow-hidden rounded-xl border text-left transition-all duration-300 ${
+              className={`group relative w-full overflow-hidden rounded-2xl border text-left transition-all duration-300 active:scale-[0.99] ${
                 isUserPick
-                  ? 'border-violet-500 bg-violet-50/30 dark:border-violet-600 dark:bg-violet-950/30 ring-1 ring-violet-500/40'
-                  : 'border-vw-border bg-vw-surface hover:border-violet-400/60 hover:bg-vw-muted/40'
+                  ? 'border-violet-500/70 bg-violet-500/[0.06] ring-2 ring-violet-500/15'
+                  : 'border-vw-border/90 bg-vw-surface/70 hover:border-violet-400/60 hover:bg-vw-muted/40'
               } ${voting ? 'opacity-70 cursor-wait' : !poll.active ? 'cursor-default opacity-85' : 'cursor-pointer'}`}
             >
-              {/* Live Animated Background Fill Bar (When voted or closed) */}
               {showMetrics && (
                 <div
                   className={`absolute inset-y-0 left-0 transition-all duration-700 ease-out ${
                     isUserPick
-                      ? 'bg-gradient-to-r from-violet-500/20 to-fuchsia-500/20 dark:from-violet-500/30 dark:to-fuchsia-500/30'
+                      ? 'bg-gradient-to-r from-indigo-500/20 via-violet-500/20 to-fuchsia-500/20'
                       : isWinning
-                      ? 'bg-violet-100/60 dark:bg-violet-900/20'
-                      : 'bg-vw-muted/70'
+                      ? 'bg-violet-500/10'
+                      : 'bg-vw-muted/80'
                   }`}
                   style={{ width: `${opt.percentage}%` }}
                 />
               )}
 
-              {/* Option Content Content */}
               <div className="relative z-10 flex items-center justify-between gap-3 px-4 py-3">
                 <div className="flex items-center gap-2.5 min-w-0">
-                  {/* Selection Radio Dot / Check */}
                   <span
-                    className={`flex h-4 w-4 shrink-0 items-center justify-center rounded-full border text-[9px] font-bold transition-all ${
+                    className={`flex h-4.5 w-4.5 shrink-0 items-center justify-center rounded-full border text-[10px] font-bold transition-all duration-200 ${
                       isUserPick
-                        ? 'border-violet-600 bg-violet-600 text-white'
+                        ? 'border-violet-600 bg-violet-600 text-white scale-110'
                         : 'border-vw-border group-hover:border-violet-400'
                     }`}
                   >
@@ -230,19 +226,18 @@ export default function PollCard({ poll, onUpdate, onDelete }: Props) {
                   </span>
 
                   {isUserPick && (
-                    <span className="shrink-0 rounded-full bg-violet-500/15 px-2 py-0.5 text-[10px] font-bold text-violet-600 dark:text-violet-400">
-                      Your vote
+                    <span className="shrink-0 rounded-full bg-violet-600/15 px-2 py-0.5 text-[10px] font-bold text-violet-600 dark:text-violet-300">
+                      Your pick
                     </span>
                   )}
                 </div>
 
-                {/* Live Percentage & Vote Count */}
                 {showMetrics && (
-                  <div className="flex items-center gap-2 shrink-0">
-                    <span className="text-xs font-bold text-vw-text">
+                  <div className="flex items-center gap-2 shrink-0 tabular-nums">
+                    <span className="text-xs font-extrabold text-vw-text">
                       {opt.percentage.toFixed(1)}%
                     </span>
-                    <span className="text-[11px] text-vw-textMuted">
+                    <span className="text-[11px] font-medium text-vw-textMuted">
                       ({opt.voteCount})
                     </span>
                   </div>
@@ -253,29 +248,25 @@ export default function PollCard({ poll, onUpdate, onDelete }: Props) {
         })}
       </div>
 
-      {/* ── Footer Info ── */}
+      {/* Footer */}
       <div className="mt-4 flex items-center justify-between border-t border-vw-border/60 pt-3 text-xs text-vw-textMuted">
-        <div className="flex items-center gap-1.5">
-          <span className="font-semibold text-vw-text">{poll.totalVotes}</span>
+        <div className="flex items-center gap-1.5 tabular-nums">
+          <span className="font-bold text-vw-text">{poll.totalVotes}</span>
           <span>{poll.totalVotes === 1 ? 'vote cast' : 'total votes'}</span>
         </div>
 
-        <div className="flex items-center gap-2">
+        <div>
           {!poll.active ? (
-            <span className="text-[11px] text-gray-500 font-medium">
-              Voting has ended
-            </span>
+            <span className="text-[11px] font-medium">Voting ended</span>
           ) : !hasVoted ? (
-            <span className="text-[11px] text-violet-500 font-semibold">
+            <span className="text-[11px] font-semibold text-violet-600 dark:text-violet-400">
               Tap an option to vote
             </span>
           ) : (
-            <span className="text-[11px] text-vw-textMuted">
-              Tap another option to switch
-            </span>
+            <span className="text-[11px]">Tap another option to switch</span>
           )}
         </div>
       </div>
-    </div>
+    </article>
   );
 }

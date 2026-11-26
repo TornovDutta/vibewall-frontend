@@ -34,35 +34,42 @@ export default function DailyVibeCard() {
   if (!vibe) return null;
 
   return (
-    <div className="relative overflow-hidden rounded-2xl border border-violet-100 bg-gradient-to-br from-violet-50/80 via-fuchsia-50/40 to-pink-50/60 p-5 shadow-sm dark:border-zinc-800 dark:from-zinc-900 dark:via-zinc-900 dark:to-zinc-800">
-      <div className="flex items-center justify-between gap-2">
+    <div className="vw-card-clean relative overflow-hidden p-5">
+      {/* Subtle decorative glow */}
+      <div className="pointer-events-none absolute -top-12 -right-12 h-32 w-32 rounded-full bg-gradient-to-br from-violet-500/15 to-fuchsia-500/15 blur-2xl" />
+
+      <div className="relative flex items-center justify-between gap-2">
         <div className="flex items-center gap-2">
-          <span className="text-xl" role="img" aria-label="vibe emoji">
+          <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-violet-500/10 text-lg animate-float">
             {vibe.emoji}
           </span>
-          <span className="rounded-full bg-violet-100 px-2.5 py-0.5 text-[11px] font-semibold text-violet-700 dark:bg-violet-950 dark:text-violet-300">
+          <span className="rounded-full border border-violet-500/20 bg-violet-500/10 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-violet-600 dark:text-violet-400">
             {vibe.category}
           </span>
         </div>
+
         <button
           type="button"
           onClick={handleRefresh}
           disabled={loading}
           title="Get another vibe"
-          className="flex items-center gap-1 text-[11px] font-medium text-gray-400 transition hover:text-violet-600 disabled:opacity-50"
+          className="flex items-center gap-1 rounded-full border border-vw-border/80 bg-vw-surface px-2.5 py-1 text-[11px] font-semibold text-vw-textMuted transition hover:border-violet-400/50 hover:text-violet-600 dark:hover:text-violet-400 disabled:opacity-50 active:scale-95"
         >
-          <svg className={`h-3.5 w-3.5 ${loading ? 'animate-spin' : ''}`} fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <svg className={`h-3 w-3 ${loading ? 'animate-spin' : ''}`} fill="none" viewBox="0 0 24 24" stroke="currentColor">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
           </svg>
-          <span>Next Vibe</span>
+          <span>Next</span>
         </button>
       </div>
 
-      <p className="mt-3 text-sm italic font-medium leading-relaxed text-gray-700 dark:text-zinc-200">
+      <p
+        key={vibe.quote}
+        className="relative mt-3.5 text-sm font-medium italic leading-relaxed text-vw-text animate-fade-in"
+      >
         &ldquo;{vibe.quote}&rdquo;
       </p>
 
-      <span className="mt-2 block text-right text-[11px] font-medium text-gray-400 dark:text-zinc-500">
+      <span className="relative mt-2.5 block text-right text-[11px] font-semibold text-vw-textMuted">
         — {vibe.author}
       </span>
     </div>

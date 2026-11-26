@@ -23,8 +23,8 @@ export default function CrisisSupportModal({ isOpen, onClose }: Props) {
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-gray-900/50 p-4 backdrop-blur-sm animate-fade-in">
-      <div className="w-full max-w-xl max-h-[85vh] flex flex-col rounded-2xl border border-vw-border bg-vw-card shadow-2xl overflow-hidden">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 backdrop-blur-md animate-fade-in">
+      <div className="w-full max-w-xl max-h-[85vh] flex flex-col rounded-3xl border border-vw-border bg-vw-card shadow-2xl overflow-hidden animate-spring-in">
         {/* Header */}
         <div className="flex items-center justify-between border-b border-vw-border px-6 py-4 bg-gradient-to-r from-violet-600/10 via-fuchsia-600/10 to-transparent">
           <div className="flex items-center gap-2.5">

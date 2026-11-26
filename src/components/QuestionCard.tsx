@@ -75,14 +75,12 @@ export default function QuestionCard({
   };
 
   return (
-    <article className="overflow-hidden rounded-2xl border border-vw-border bg-vw-card shadow-xs transition-all duration-300 hover:border-violet-500/40 hover:shadow-md">
-      {/* Top Question Section */}
-      <div className="p-5">
-        <div className="flex items-center justify-between gap-3 mb-3">
-          {/* Asker identity */}
+    <article className="vw-card-interactive overflow-hidden">
+      <div className="p-5 sm:p-6">
+        <div className="flex items-center justify-between gap-3 mb-3.5">
           <div className="flex items-center gap-2.5 min-w-0">
             <div
-              className={`flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-xl bg-gradient-to-tr ${askerGradient} text-xs font-bold text-white shadow-2xs`}
+              className={`flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-2xl bg-gradient-to-tr ${askerGradient} text-xs font-bold text-white shadow-xs`}
             >
               🕵️
             </div>
@@ -92,7 +90,7 @@ export default function QuestionCard({
                 <span className="text-xs font-bold text-vw-text truncate">
                   Anonymous Peer
                 </span>
-                <span className="rounded-full bg-vw-muted px-2 py-0.2 text-[9px] font-semibold text-vw-textMuted">
+                <span className="rounded-full bg-vw-muted px-2 py-0.5 text-[9px] font-semibold text-vw-textMuted">
                   100% Anonymous
                 </span>
               </div>
@@ -102,16 +100,15 @@ export default function QuestionCard({
             </div>
           </div>
 
-          {/* Action buttons */}
           <div className="flex items-center gap-1">
             <button
               type="button"
               onClick={handleCopy}
               title="Copy Q&A thread"
-              className="flex h-7 w-7 items-center justify-center rounded-lg text-vw-textMuted transition hover:bg-vw-muted hover:text-vw-text"
+              className="flex h-8 w-8 items-center justify-center rounded-full text-vw-textMuted transition hover:bg-vw-muted hover:text-vw-text active:scale-90"
             >
               {copied ? (
-                <span className="text-xs text-emerald-500">✓</span>
+                <span className="text-xs font-bold text-emerald-500 animate-pop">✓</span>
               ) : (
                 <svg className="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
@@ -125,7 +122,7 @@ export default function QuestionCard({
                 onClick={handleDelete}
                 disabled={deleting}
                 title="Delete question"
-                className="flex h-7 w-7 items-center justify-center rounded-lg text-vw-textMuted transition hover:bg-rose-50 hover:text-rose-600 dark:hover:bg-rose-950/30"
+                className="flex h-8 w-8 items-center justify-center rounded-full text-vw-textMuted transition hover:bg-rose-500/10 hover:text-rose-500 active:scale-90"
               >
                 <svg className="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
@@ -136,24 +133,22 @@ export default function QuestionCard({
         </div>
 
         {/* Question Bubble */}
-        <div className="relative rounded-2xl border border-vw-border/80 bg-vw-surface/80 p-4 shadow-2xs">
-          <span className="absolute -top-2 left-4 rounded-full bg-violet-600 px-2 py-0.2 text-[9px] font-extrabold uppercase tracking-wider text-white shadow-2xs">
+        <div className="relative rounded-2xl border border-vw-border/80 bg-vw-surface/90 p-4">
+          <span className="absolute -top-2.5 left-4 rounded-full bg-gradient-to-r from-indigo-600 to-violet-600 px-2.5 py-0.5 text-[9px] font-extrabold uppercase tracking-wider text-white shadow-xs">
             Question
           </span>
           <p className="mt-1 text-xs sm:text-sm font-semibold text-vw-text leading-relaxed pl-1">
-            "{question.content}"
+            &ldquo;{question.content}&rdquo;
           </p>
         </div>
       </div>
 
-      {/* Answer / Reply Section with Connected Thread */}
+      {/* Answer / Reply Section */}
       {isAnswered ? (
-        <div className="relative border-t border-vw-border/70 bg-vw-muted/30 p-5">
-          {/* Curved Thread Connector Line */}
-          <div className="absolute -top-3 left-9 h-6 w-4 rounded-bl-xl border-b-2 border-l-2 border-violet-500/30 pointer-events-none" />
+        <div className="relative border-t border-vw-border/70 bg-vw-muted/30 p-5 sm:p-6">
+          <div className="absolute -top-3 left-9 h-6 w-4 rounded-bl-xl border-b-2 border-l-2 border-violet-500/35 pointer-events-none" />
 
-          {/* Responder Header */}
-          <div className="flex items-center justify-between gap-2 mb-2.5">
+          <div className="flex items-center justify-between gap-2 mb-3">
             <div className="flex items-center gap-2.5">
               <div
                 className={`flex h-7 w-7 flex-shrink-0 items-center justify-center rounded-xl bg-gradient-to-tr ${targetGradient} text-[11px] font-bold text-white shadow-2xs`}
@@ -176,33 +171,31 @@ export default function QuestionCard({
             </div>
 
             <span
-              className={`rounded-full px-2 py-0.5 text-[10px] font-bold ${
+              className={`rounded-full px-2.5 py-0.5 text-[10px] font-bold ${
                 question.isPublic
                   ? 'border border-blue-500/30 bg-blue-500/10 text-blue-600 dark:text-blue-400'
                   : 'border border-amber-500/30 bg-amber-500/10 text-amber-600 dark:text-amber-400'
               }`}
             >
-              {question.isPublic ? '🌐 Public Answer' : '🔒 Private Answer'}
+              {question.isPublic ? '🌐 Public' : '🔒 Private'}
             </span>
           </div>
 
-          {/* Answer Bubble */}
-          <div className="rounded-2xl border border-violet-500/20 bg-vw-surface/90 p-4 shadow-2xs">
+          <div className="rounded-2xl border border-violet-500/20 bg-vw-surface p-4 shadow-2xs">
             <p className="text-xs sm:text-sm text-vw-text leading-relaxed whitespace-pre-wrap">
               {question.answer}
             </p>
           </div>
         </div>
       ) : (
-        /* Pending unanswered state */
-        <div className="flex items-center justify-between border-t border-vw-border/70 bg-vw-muted/20 px-5 py-3.5">
+        <div className="flex items-center justify-between border-t border-vw-border/70 bg-vw-muted/20 px-5 sm:px-6 py-3.5">
           <div className="flex items-center gap-2">
             <span className="relative flex h-2 w-2">
               <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-amber-400 opacity-75" />
               <span className="relative inline-flex rounded-full h-2 w-2 bg-amber-500" />
             </span>
             <span className="text-xs font-medium text-amber-600 dark:text-amber-400">
-              Awaiting response from {question.targetAlias || 'wall owner'}
+              Awaiting response
             </span>
           </div>
 
@@ -210,7 +203,7 @@ export default function QuestionCard({
             <button
               type="button"
               onClick={() => onReplyClick(question)}
-              className="inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-violet-600 to-fuchsia-600 px-3.5 py-1.5 text-xs font-bold text-white shadow-xs transition hover:brightness-110 active:scale-95"
+              className="vw-btn-primary rounded-full px-4 py-1.5 text-xs"
             >
               <svg className="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path
@@ -220,7 +213,7 @@ export default function QuestionCard({
                   d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"
                 />
               </svg>
-              <span>Reply to Question</span>
+              <span>Reply</span>
             </button>
           )}
         </div>

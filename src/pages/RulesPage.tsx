@@ -80,17 +80,15 @@ export default function RulesPage() {
   ];
 
   return (
-    <div className="min-h-screen bg-vw-bg text-vw-text transition-colors duration-200">
+    <div className="min-h-screen text-vw-text transition-colors duration-200 pb-16">
       {/* ─── Hero Header ─── */}
-      <section className="relative overflow-hidden border-b border-vw-border bg-gradient-to-b from-violet-50/60 via-transparent to-transparent py-12 dark:from-zinc-900/60 sm:py-16">
-        <div className="pointer-events-none absolute -top-40 left-1/2 h-96 w-96 -translate-x-1/2 rounded-full bg-violet-400/10 blur-3xl" />
-        
-        <div className="relative mx-auto max-w-4xl px-4 text-center">
-          <span className="inline-flex items-center gap-1.5 rounded-full border border-violet-200 bg-violet-100/80 px-3.5 py-1 text-xs font-semibold text-violet-700 dark:border-violet-800/60 dark:bg-violet-950/60 dark:text-violet-300 mb-4">
+      <section className="relative overflow-hidden border-b border-vw-border/80 bg-vw-surface/50 py-12 backdrop-blur-sm sm:py-16">
+        <div className="relative mx-auto max-w-4xl px-4 text-center animate-spring-in">
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-violet-500/25 bg-violet-500/10 px-3.5 py-1 text-xs font-bold text-violet-600 dark:text-violet-300 mb-4">
             <span>📜</span>
-            <span>Community Guidelines & Safety Policy</span>
+            <span>Community Guidelines &amp; Safety Policy</span>
           </span>
-          <h1 className="text-3xl font-extrabold tracking-tight sm:text-4xl">
+          <h1 className="font-display text-3xl font-extrabold tracking-tight sm:text-4xl">
             VibeWall Community Rules
           </h1>
           <p className="mt-3 text-sm text-vw-textMuted max-w-2xl mx-auto leading-relaxed">
@@ -103,14 +101,14 @@ export default function RulesPage() {
       <div className="mx-auto max-w-4xl px-4 py-8 sm:py-12">
         {/* Dynamic Violation Warning Banner */}
         {isViolation && (
-          <div className="mb-10 rounded-3xl border-2 border-rose-500 bg-rose-500/10 p-6 dark:border-rose-600/70 dark:bg-rose-950/40 shadow-xl shadow-rose-500/5 animate-slide-up">
+          <div className="mb-10 rounded-3xl border-2 border-rose-500/60 bg-rose-500/10 p-6 shadow-xl shadow-rose-500/10 animate-spring-in">
             <div className="flex items-start gap-4">
               <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-rose-500/20 text-2xl text-rose-600 dark:text-rose-300">
                 🚨
               </span>
               <div className="space-y-2">
                 <div className="flex items-center gap-2 flex-wrap">
-                  <h2 className="text-base font-bold text-rose-700 dark:text-rose-300">
+                  <h2 className="font-display text-base font-bold text-rose-700 dark:text-rose-300">
                     Submission Blocked: Content Safety Violation
                   </h2>
                   <span className="rounded-full bg-rose-500/20 px-2.5 py-0.5 text-[11px] font-extrabold text-rose-700 dark:text-rose-300">
@@ -120,8 +118,8 @@ export default function RulesPage() {
                 <p className="text-xs text-rose-800 dark:text-rose-200/90 leading-relaxed font-medium">
                   {reason || 'Your post was rejected by AI moderation because it contained malicious insults, harassment, hate speech, or prohibited attacks.'}
                 </p>
-                <div className="rounded-xl bg-white/70 dark:bg-zinc-900/60 p-3 border border-rose-200 dark:border-rose-900/40 text-[11px] text-vw-textMuted">
-                  💡 <span className="font-semibold text-vw-text">What to do next:</span> You can use our <span className="font-bold text-violet-600 dark:text-violet-400">"✨ AI Polish"</span> button in the modal to automatically transform any angry or harsh draft into healthy, respectful sentences before posting.
+                <div className="rounded-2xl bg-vw-surface/80 p-3 border border-rose-500/20 text-[11px] text-vw-textMuted">
+                  💡 <span className="font-semibold text-vw-text">What to do next:</span> Use <span className="font-bold text-violet-600 dark:text-violet-400">&ldquo;✨ AI Polish&rdquo;</span> in the composer to transform angry or harsh drafts into healthy, respectful sentences before posting.
                 </div>
               </div>
             </div>
@@ -130,24 +128,25 @@ export default function RulesPage() {
 
         {/* ─── Rules Cards Grid ─── */}
         <div className="space-y-4 mb-14">
-          <h2 className="text-lg font-bold text-vw-text flex items-center gap-2 mb-2">
+          <h2 className="font-display text-lg font-bold text-vw-text flex items-center gap-2 mb-2">
             <span>🛡️</span>
             <span>The 5 Core Safety Rules</span>
           </h2>
 
-          <div className="grid gap-4 sm:grid-cols-1">
-            {rules.map((r) => (
+          <div className="grid gap-4">
+            {rules.map((r, idx) => (
               <div
                 key={r.id}
-                className="group relative overflow-hidden rounded-2xl border border-vw-border bg-vw-card p-5 shadow-xs transition hover:border-violet-400 hover:shadow-md"
+                className="vw-card-interactive p-5 sm:p-6 stagger-enter"
+                style={{ '--stagger-delay': `${idx * 65}ms` } as React.CSSProperties}
               >
                 <div className="flex items-start gap-4">
-                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-vw-muted text-xl">
+                  <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-vw-muted text-xl">
                     {r.icon}
                   </div>
                   <div className="flex-1 space-y-1.5">
                     <div className="flex items-center justify-between gap-2">
-                      <h3 className="text-sm font-bold text-vw-text">{r.title}</h3>
+                      <h3 className="font-display text-sm font-bold text-vw-text">{r.title}</h3>
                       <span className="text-[10px] font-extrabold text-vw-textMuted font-mono">
                         RULE {r.num}
                       </span>
@@ -168,31 +167,28 @@ export default function RulesPage() {
 
         {/* ─── Examples: How to Vent Safely ─── */}
         <div className="mb-14 space-y-4">
-          <div className="flex items-center justify-between">
-            <div>
-              <h2 className="text-lg font-bold text-vw-text flex items-center gap-2">
-                <span>✨</span>
-                <span>How to Express Feelings Safely (Safe vs. Unsafe)</span>
-              </h2>
-              <p className="text-xs text-vw-textMuted mt-0.5">
-                Venting is healthy and encouraged! The secret is expressing your feelings without attacking other people.
-              </p>
-            </div>
+          <div>
+            <h2 className="font-display text-lg font-bold text-vw-text flex items-center gap-2">
+              <span>✨</span>
+              <span>How to Express Feelings Safely</span>
+            </h2>
+            <p className="text-xs text-vw-textMuted mt-0.5">
+              Venting is healthy and encouraged! Express your feelings without attacking other people.
+            </p>
           </div>
 
-          <div className="space-y-3">
+          <div className="space-y-3.5">
             {examples.map((ex, idx) => (
               <div
                 key={idx}
-                className="rounded-2xl border border-vw-border bg-vw-card overflow-hidden shadow-xs"
+                className="vw-card-clean overflow-hidden"
               >
                 <div className="grid sm:grid-cols-2 divide-y sm:divide-y-0 sm:divide-x divide-vw-border">
-                  {/* Bad example */}
-                  <div className="p-4 bg-rose-50/40 dark:bg-rose-950/20 space-y-2">
+                  <div className="p-4 sm:p-5 bg-rose-500/[0.04] space-y-2">
                     <span className="inline-flex items-center gap-1 text-[11px] font-extrabold text-rose-600 dark:text-rose-400 uppercase tracking-wider">
                       ✕ Rule-Violating (Blocked)
                     </span>
-                    <p className="text-xs text-rose-900 dark:text-rose-200 italic font-mono bg-white/70 dark:bg-zinc-900/60 p-2.5 rounded-xl border border-rose-200 dark:border-rose-900/40">
+                    <p className="text-xs text-rose-900 dark:text-rose-200 italic font-mono bg-vw-surface/80 p-3 rounded-xl border border-rose-500/20">
                       {ex.bad}
                     </p>
                     <p className="text-[11px] text-rose-700/80 dark:text-rose-400/80">
@@ -200,12 +196,11 @@ export default function RulesPage() {
                     </p>
                   </div>
 
-                  {/* Good example */}
-                  <div className="p-4 bg-emerald-50/40 dark:bg-emerald-950/20 space-y-2">
+                  <div className="p-4 sm:p-5 bg-emerald-500/[0.04] space-y-2">
                     <span className="inline-flex items-center gap-1 text-[11px] font-extrabold text-emerald-600 dark:text-emerald-400 uppercase tracking-wider">
-                      ✓ Safe & Vulnerable (Allowed)
+                      ✓ Safe &amp; Vulnerable (Allowed)
                     </span>
-                    <p className="text-xs text-emerald-900 dark:text-emerald-200 italic font-mono bg-white/70 dark:bg-zinc-900/60 p-2.5 rounded-xl border border-emerald-200 dark:border-emerald-900/40">
+                    <p className="text-xs text-emerald-900 dark:text-emerald-200 italic font-mono bg-vw-surface/80 p-3 rounded-xl border border-emerald-500/20">
                       {ex.good}
                     </p>
                     <p className="text-[11px] text-emerald-700/80 dark:text-emerald-400/80">
@@ -219,22 +214,16 @@ export default function RulesPage() {
         </div>
 
         {/* ─── Footer Action Bar ─── */}
-        <div className="rounded-2xl border border-vw-border bg-vw-card p-6 text-center space-y-3">
-          <h3 className="text-sm font-bold text-vw-text">Ready to share safely?</h3>
+        <div className="vw-card-clean p-7 text-center space-y-3">
+          <h3 className="font-display text-base font-bold text-vw-text">Ready to share safely?</h3>
           <p className="text-xs text-vw-textMuted max-w-md mx-auto">
             Your identity remains 100% anonymous, encrypted, and protected by our 12-hour disappearing policy.
           </p>
           <div className="pt-2 flex items-center justify-center gap-3 flex-wrap">
-            <Link
-              to="/"
-              className="rounded-xl bg-gradient-to-r from-violet-600 to-fuchsia-600 px-5 py-2 text-xs font-bold text-white shadow-md shadow-violet-500/25 transition hover:opacity-95"
-            >
+            <Link to="/" className="vw-btn-primary rounded-full px-6 py-2.5 text-xs">
               ← Back to Confessions Feed
             </Link>
-            <Link
-              to="/profile"
-              className="rounded-xl border border-vw-border bg-vw-surface px-4 py-2 text-xs font-semibold text-vw-text transition hover:bg-vw-muted"
-            >
+            <Link to="/profile" className="vw-btn-secondary rounded-full px-5 py-2.5 text-xs">
               View My Reputation Score
             </Link>
           </div>

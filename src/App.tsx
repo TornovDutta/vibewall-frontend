@@ -1,4 +1,5 @@
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
+import AmbientBackground from './components/AmbientBackground';
 import ChatBot from './components/ChatBot';
 import Navbar from './components/Navbar';
 import ProtectedRoute from './components/ProtectedRoute';
@@ -41,7 +42,8 @@ export default function App() {
             <Route
               path="/*"
               element={
-                <div className="flex min-h-screen flex-col bg-vw-bg text-vw-text">
+                <div className="relative flex min-h-screen flex-col bg-vw-bg text-vw-text overflow-x-clip">
+                  <AmbientBackground />
                   <Navbar />
                   <main className="flex-1">
                     <Routes>

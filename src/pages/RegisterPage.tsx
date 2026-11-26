@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
+import AmbientBackground from '../components/AmbientBackground';
 import GoogleSignInButton from '../components/GoogleSignInButton';
 import Logo from '../components/Logo';
 import ThemeToggle from '../components/ThemeToggle';
@@ -53,85 +54,84 @@ export default function RegisterPage() {
   }
 
   return (
-    <div className="relative flex min-h-screen items-center justify-center bg-vw-bg px-4">
-      {/* Top right theme toggle */}
-      <div className="absolute top-4 right-4 z-10">
+    <div className="relative flex min-h-screen items-center justify-center bg-vw-bg px-4 py-12 overflow-hidden">
+      <AmbientBackground />
+
+      <div className="absolute top-5 right-5 z-10">
         <ThemeToggle />
       </div>
-      <div className="pointer-events-none fixed inset-0 overflow-hidden">
-        <div className="absolute -top-40 left-1/2 h-96 w-96 -translate-x-1/2 rounded-full bg-fuchsia-100 blur-3xl" />
-        <div className="absolute bottom-0 left-0 h-64 w-64 rounded-full bg-violet-100 blur-3xl" />
-      </div>
 
-      <div className="relative w-full max-w-sm animate-slide-up">
+      <div className="relative z-10 w-full max-w-md animate-spring-in">
         <div className="mb-8 flex flex-col items-center text-center">
           <Logo size="lg" />
-          <p className="mt-3 text-sm text-gray-500">Create an anonymous account.</p>
+          <p className="mt-3 text-sm text-vw-textMuted">
+            Generate your masked identity in seconds.
+          </p>
         </div>
 
-        <div className="rounded-2xl border border-vw-border bg-vw-card p-8 shadow-sm">
-          <form onSubmit={handleSubmit} className="space-y-5">
+        <div className="vw-card-clean p-7 sm:p-8 backdrop-blur-xl">
+          <form onSubmit={handleSubmit} className="space-y-4">
             <div>
-              <label className="mb-1.5 block text-xs font-medium text-gray-700">Username</label>
+              <label className="mb-1.5 block text-xs font-semibold text-vw-text">Username</label>
               <input
                 type="text"
                 value={name}
                 onChange={(e) => setName(e.target.value)}
                 required
                 autoComplete="username"
-                className="w-full rounded-lg border border-gray-300 bg-white px-3 py-2.5 text-sm text-gray-900 placeholder-gray-400 transition focus:border-violet-500 focus:outline-none focus:ring-1 focus:ring-violet-500"
+                className="vw-input"
                 placeholder="your_username"
               />
             </div>
 
             <div>
-              <label className="mb-1.5 block text-xs font-medium text-gray-700">Password</label>
+              <label className="mb-1.5 block text-xs font-semibold text-vw-text">Password</label>
               <input
                 type="password"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 required
                 autoComplete="new-password"
-                className="w-full rounded-lg border border-gray-300 bg-white px-3 py-2.5 text-sm text-gray-900 placeholder-gray-400 transition focus:border-violet-500 focus:outline-none focus:ring-1 focus:ring-violet-500"
+                className="vw-input"
                 placeholder="••••••••"
               />
             </div>
 
             <div>
-              <label className="mb-1.5 block text-xs font-medium text-gray-700">Confirm Password</label>
+              <label className="mb-1.5 block text-xs font-semibold text-vw-text">Confirm Password</label>
               <input
                 type="password"
                 value={confirm}
                 onChange={(e) => setConfirm(e.target.value)}
                 required
                 autoComplete="new-password"
-                className="w-full rounded-lg border border-gray-300 bg-white px-3 py-2.5 text-sm text-gray-900 placeholder-gray-400 transition focus:border-violet-500 focus:outline-none focus:ring-1 focus:ring-violet-500"
+                className="vw-input"
                 placeholder="••••••••"
               />
             </div>
 
             {error && (
-              <div className="rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-xs text-red-600">
+              <div className="rounded-2xl border border-rose-500/30 bg-rose-500/10 px-4 py-2.5 text-xs font-medium text-rose-600 dark:text-rose-400">
                 {error}
               </div>
             )}
 
-            <p className="text-xs text-gray-500">
-              Passwords must meet strength requirements (min 8 chars, mixed case, number & special character).
+            <p className="text-[11px] text-vw-textMuted leading-relaxed">
+              Min 8 characters with uppercase, lowercase, number &amp; special symbol.
             </p>
 
             <button
               type="submit"
               disabled={submitting}
-              className="w-full rounded-lg bg-gradient-to-r from-violet-600 to-fuchsia-600 py-2.5 text-sm font-semibold text-white shadow-md transition hover:opacity-90 disabled:opacity-50"
+              className="vw-btn-primary w-full py-3 text-sm"
             >
-              {submitting ? 'Creating account…' : 'Create Account'}
+              {submitting ? 'Creating account…' : 'Create Anonymous Account'}
             </button>
 
-            <div className="flex items-center gap-3">
-              <div className="h-px flex-1 bg-vw-border"></div>
-              <span className="text-xs text-gray-400">OR</span>
-              <div className="h-px flex-1 bg-vw-border"></div>
+            <div className="flex items-center gap-3 py-1">
+              <div className="h-px flex-1 bg-vw-border" />
+              <span className="text-[11px] font-semibold text-vw-textMuted">OR</span>
+              <div className="h-px flex-1 bg-vw-border" />
             </div>
 
             <GoogleSignInButton
@@ -142,9 +142,9 @@ export default function RegisterPage() {
           </form>
         </div>
 
-        <p className="mt-6 text-center text-sm text-gray-600">
+        <p className="mt-6 text-center text-sm text-vw-textMuted">
           Already have an account?{' '}
-          <Link to="/login" className="font-medium text-violet-600 transition hover:text-violet-700">
+          <Link to="/login" className="font-semibold text-violet-600 dark:text-violet-400 transition hover:underline">
             Sign in
           </Link>
         </p>

@@ -13,263 +13,347 @@ export default function LandingPage({ confessions, polls }: Props) {
   const previewConfessions = confessions.slice(0, 3);
 
   return (
-    <div className="font-sans selection:bg-violet-200 selection:text-violet-900 bg-vw-bg text-gray-900">
-      {/* 1. Hero Section */}
-      <section className="relative overflow-hidden pt-32 pb-24 lg:pt-48 lg:pb-32 min-h-[90vh] flex flex-col justify-center">
-        {/* Animated Background Orbs */}
-        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-5xl h-[500px] pointer-events-none">
-          <div className="absolute top-10 left-1/4 w-72 h-72 bg-violet-300/30 rounded-full blur-[100px] mix-blend-multiply animate-pulse"></div>
-          <div className="absolute top-10 right-1/4 w-72 h-72 bg-fuchsia-300/30 rounded-full blur-[100px] mix-blend-multiply animate-pulse" style={{ animationDelay: '1s' }}></div>
-          <div className="absolute -bottom-10 left-1/3 w-72 h-72 bg-pink-300/30 rounded-full blur-[100px] mix-blend-multiply animate-pulse" style={{ animationDelay: '2s' }}></div>
-        </div>
-
-        <div className="relative z-10 mx-auto max-w-5xl px-4 text-center">
-          <FadeIn delay={0}>
-            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-violet-50 border border-violet-100 text-violet-700 text-sm font-semibold mb-8 shadow-sm">
-              <span className="relative flex h-2.5 w-2.5">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-violet-400 opacity-75"></span>
-                <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-violet-500"></span>
-              </span>
-              Now live with AI Moderation
-            </div>
-          </FadeIn>
-          
-          <FadeIn delay={150}>
-            <h1 className="text-6xl md:text-8xl font-black tracking-tight text-gray-900 mb-8 leading-tight">
-              Share your truth, <br className="hidden md:block" />
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-violet-600 via-fuchsia-500 to-pink-500">
-                anonymously.
-              </span>
-            </h1>
-          </FadeIn>
-          
-          <FadeIn delay={300}>
-            <p className="max-w-2xl mx-auto text-xl md:text-2xl text-gray-600 mb-12 leading-relaxed">
-              VibeWall is a safe space to confess your thoughts, seek advice, and connect with others. 
-              No identities. No tracking. Everything disappears in 12 hours.
-            </p>
-          </FadeIn>
-          
-          <FadeIn delay={450}>
-            <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-              <Link
-                to="/register"
-                className="w-full sm:w-auto px-8 py-4 rounded-xl bg-gray-900 text-white font-bold text-lg shadow-xl hover:shadow-2xl hover:-translate-y-1 transition-all duration-300"
-              >
-                Start Confessing
-              </Link>
-              <Link
-                to="/login"
-                className="w-full sm:w-auto px-8 py-4 rounded-xl bg-white text-gray-900 font-bold text-lg border-2 border-gray-200 shadow-sm hover:bg-gray-50 hover:border-gray-300 transition-all duration-300"
-              >
-                Sign In
-              </Link>
-            </div>
-          </FadeIn>
-        </div>
-      </section>
-
-      {/* 2. The Problem Section */}
-      <section className="py-24 bg-white border-y border-gray-100">
-        <div className="max-w-6xl mx-auto px-4">
-          <div className="grid md:grid-cols-2 gap-16 items-center">
-            <FadeIn direction="right">
-              <h2 className="text-4xl md:text-5xl font-black text-gray-900 leading-tight mb-6">
-                Social media is <span className="text-transparent bg-clip-text bg-gradient-to-r from-gray-400 to-gray-600">exhausting.</span>
-              </h2>
-              <div className="space-y-6 text-lg text-gray-600 leading-relaxed">
-                <p>
-                  We are tired of curated highlight reels, endless comparisons, and the constant pressure of maintaining a public profile. 
-                </p>
-                <p>
-                  <strong>VibeWall is the anti-social media.</strong> It's a place where you can be incredibly real, without the fear of judgment from friends, family, or employers.
-                </p>
-                <p>
-                  No followers, no permanent records. Just pure, unfiltered human connection.
-                </p>
+    <div className="relative text-vw-text overflow-hidden">
+      {/* ── 1. Hero Section ── */}
+      <section className="relative pt-14 pb-20 sm:pt-24 sm:pb-28 lg:pt-28 lg:pb-32">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6">
+          <div className="mx-auto max-w-4xl text-center">
+            <FadeIn delay={0}>
+              <div className="inline-flex items-center gap-2 rounded-full border border-violet-500/25 bg-violet-500/10 px-4 py-1.5 text-xs font-bold tracking-wide text-violet-600 dark:text-violet-300 mb-8 shadow-xs">
+                <span className="relative flex h-2 w-2">
+                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
+                  <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500" />
+                </span>
+                <span>AI-Protected Anonymous Sanctuary · 12h Auto-Purge</span>
               </div>
             </FadeIn>
-            
-            <FadeIn direction="left" delay={200}>
-              <div className="relative">
-                <div className="absolute inset-0 bg-gradient-to-tr from-violet-100 to-pink-50 transform rotate-3 rounded-3xl -z-10"></div>
-                <div className="bg-white p-8 rounded-3xl border border-gray-100 shadow-xl space-y-6">
-                  <h3 className="text-2xl font-bold text-gray-900 mb-4">Why use VibeWall?</h3>
-                  <ul className="space-y-4">
-                    <li className="flex gap-4">
-                      <span className="flex-shrink-0 w-8 h-8 rounded-full bg-violet-100 flex items-center justify-center text-violet-600 font-bold">1</span>
-                      <div>
-                        <strong className="block text-gray-900">Vent your frustrations</strong>
-                        <span className="text-gray-600 text-sm">Let go of things weighing you down safely.</span>
-                      </div>
-                    </li>
-                    <li className="flex gap-4">
-                      <span className="flex-shrink-0 w-8 h-8 rounded-full bg-fuchsia-100 flex items-center justify-center text-fuchsia-600 font-bold">2</span>
-                      <div>
-                        <strong className="block text-gray-900">Seek unbiased advice</strong>
-                        <span className="text-gray-600 text-sm">Get real feedback from strangers who don't know you.</span>
-                      </div>
-                    </li>
-                    <li className="flex gap-4">
-                      <span className="flex-shrink-0 w-8 h-8 rounded-full bg-pink-100 flex items-center justify-center text-pink-600 font-bold">3</span>
-                      <div>
-                        <strong className="block text-gray-900">Share your secrets</strong>
-                        <span className="text-gray-600 text-sm">Unburden yourself in a completely anonymous environment.</span>
-                      </div>
-                    </li>
-                  </ul>
+
+            <FadeIn delay={100}>
+              <h1 className="font-display text-4xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight text-vw-text leading-[1.08]">
+                Speak your mind.{' '}
+                <span className="block sm:inline bg-gradient-to-r from-indigo-600 via-violet-600 to-pink-500 bg-clip-text text-transparent bg-[length:200%_auto] animate-gradient-x">
+                  Keep your peace.
+                </span>
+              </h1>
+            </FadeIn>
+
+            <FadeIn delay={200}>
+              <p className="mx-auto mt-6 max-w-2xl text-base sm:text-lg text-vw-textMuted leading-relaxed">
+                VibeWall is a modern sanctuary to vent anonymously, vote in live polls, and ask
+                unfiltered Q&amp;A. Real-time AI shields against toxicity, and everything vanishes
+                automatically after 12 hours.
+              </p>
+            </FadeIn>
+
+            <FadeIn delay={300}>
+              <div className="mt-9 flex flex-col sm:flex-row items-center justify-center gap-3.5">
+                <Link
+                  to="/register"
+                  className="vw-btn-primary w-full sm:w-auto px-8 py-3.5 text-sm sm:text-base rounded-full"
+                >
+                  <span>Start Anonymously</span>
+                  <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                  </svg>
+                </Link>
+                <Link
+                  to="/login"
+                  className="vw-btn-secondary w-full sm:w-auto px-8 py-3.5 text-sm sm:text-base rounded-full"
+                >
+                  Sign In to Wall
+                </Link>
+              </div>
+            </FadeIn>
+
+            {/* Trust Micro-pills */}
+            <FadeIn delay={400}>
+              <div className="mt-10 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs font-medium text-vw-textMuted">
+                <span className="flex items-center gap-1.5">
+                  <span className="text-emerald-500">✓</span> AES-256 Encrypted
+                </span>
+                <span className="flex items-center gap-1.5">
+                  <span className="text-violet-500">✓</span> Zero Personal Tracking
+                </span>
+                <span className="flex items-center gap-1.5">
+                  <span className="text-fuchsia-500">✓</span> Free AI Polish &amp; Vibe Check
+                </span>
+              </div>
+            </FadeIn>
+          </div>
+
+          {/* Floating Hero Glass Showcase Cards */}
+          <FadeIn delay={450}>
+            <div className="mt-14 grid grid-cols-1 md:grid-cols-3 gap-4 max-w-5xl mx-auto">
+              <div className="vw-card-clean p-5 animate-float">
+                <div className="flex items-center justify-between mb-3">
+                  <span className="inline-flex items-center gap-1.5 rounded-full bg-violet-500/10 px-2.5 py-0.5 text-[10px] font-bold text-violet-600 dark:text-violet-400">
+                    🎭 Masked Identity
+                  </span>
+                  <span className="text-[10px] font-mono text-vw-textMuted">11h 42m left</span>
+                </div>
+                <p className="text-xs sm:text-sm text-vw-text leading-relaxed font-medium">
+                  &ldquo;Finally passed my hardest exam after failing twice. Don&apos;t give up on yourself.&rdquo;
+                </p>
+                <div className="mt-3 flex gap-1.5 text-[11px]">
+                  <span className="rounded-full bg-vw-muted px-2.5 py-0.5 font-medium">🫂 42</span>
+                  <span className="rounded-full bg-vw-muted px-2.5 py-0.5 font-medium">💜 28</span>
                 </div>
               </div>
-            </FadeIn>
-          </div>
+
+              <div className="vw-card-clean p-5 animate-float-delayed border-violet-400/40 dark:border-violet-500/30">
+                <div className="flex items-center justify-between mb-3">
+                  <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/10 px-2.5 py-0.5 text-[10px] font-bold text-emerald-600 dark:text-emerald-400">
+                    🛡️ AI Safeguard Active
+                  </span>
+                  <span className="text-[10px] font-semibold text-emerald-500">99.9% Clean</span>
+                </div>
+                <p className="text-xs sm:text-sm text-vw-text leading-relaxed font-medium">
+                  &ldquo;AI Polish gently transforms harsh drafts into respectful expression — protecting everyone.&rdquo;
+                </p>
+                <div className="mt-3 h-1.5 w-full rounded-full bg-vw-muted overflow-hidden">
+                  <div className="h-full w-4/5 rounded-full bg-gradient-to-r from-emerald-500 to-teal-400" />
+                </div>
+              </div>
+
+              <div className="vw-card-clean p-5 animate-float">
+                <div className="flex items-center justify-between mb-3">
+                  <span className="inline-flex items-center gap-1.5 rounded-full bg-fuchsia-500/10 px-2.5 py-0.5 text-[10px] font-bold text-fuchsia-600 dark:text-fuchsia-400">
+                    🗳️ Live Poll
+                  </span>
+                  <span className="text-[10px] text-vw-textMuted">184 votes</span>
+                </div>
+                <p className="text-xs font-bold text-vw-text mb-2.5">
+                  Midnight walks or quiet coffee mornings?
+                </p>
+                <div className="space-y-1.5">
+                  <div className="relative overflow-hidden rounded-lg bg-vw-muted px-2.5 py-1 text-[11px] font-semibold">
+                    <div className="absolute inset-y-0 left-0 w-[64%] bg-violet-500/20" />
+                    <span className="relative flex justify-between">
+                      <span>🌙 Midnight walks</span><span>64%</span>
+                    </span>
+                  </div>
+                  <div className="relative overflow-hidden rounded-lg bg-vw-muted px-2.5 py-1 text-[11px] font-medium">
+                    <div className="absolute inset-y-0 left-0 w-[36%] bg-fuchsia-500/15" />
+                    <span className="relative flex justify-between">
+                      <span>☕ Quiet mornings</span><span>36%</span>
+                    </span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </FadeIn>
         </div>
       </section>
 
-      {/* 3. Features Grid */}
-      <section className="py-24 bg-vw-bg">
-        <div className="max-w-6xl mx-auto px-4">
+      {/* ── 2. Bento Feature Architecture ── */}
+      <section className="border-y border-vw-border/80 bg-vw-surface/50 py-20 sm:py-24 backdrop-blur-sm">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6">
           <FadeIn>
-            <div className="text-center mb-16">
-              <h2 className="text-4xl md:text-5xl font-black text-gray-900 mb-6">Built for safety & expression</h2>
-              <p className="text-xl text-gray-600 max-w-2xl mx-auto">We've designed every feature to protect your identity while fostering a supportive community.</p>
+            <div className="mx-auto max-w-2xl text-center mb-14">
+              <span className="text-xs font-bold uppercase tracking-widest text-violet-600 dark:text-violet-400">
+                Built Differently
+              </span>
+              <h2 className="mt-2 font-display text-3xl sm:text-4xl font-extrabold text-vw-text tracking-tight">
+                Everything you need to feel heard
+              </h2>
+              <p className="mt-3 text-sm sm:text-base text-vw-textMuted">
+                Zero followers, zero curated pressure, and layered cryptographic + AI protection.
+              </p>
             </div>
           </FadeIn>
 
-          <div className="grid md:grid-cols-3 gap-8">
-            <FadeIn delay={0}>
-              <FeatureCard 
-                icon="🕵️‍♂️"
-                title="100% Anonymous"
-                description="No real names, no handles. You are given a randomly generated alias that frequently rotates to protect your identity."
-              />
+          <div className="grid grid-cols-1 md:grid-cols-6 gap-5">
+            <FadeIn delay={0} className="md:col-span-3">
+              <div className="vw-card-interactive h-full p-7">
+                <div className="mb-5 flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-indigo-500/15 to-violet-500/15 text-2xl border border-violet-500/20">
+                  🕵️
+                </div>
+                <h3 className="font-display text-xl font-bold text-vw-text mb-2">
+                  True Anonymity by Design
+                </h3>
+                <p className="text-sm text-vw-textMuted leading-relaxed">
+                  Your real username and credentials are strictly decoupled from public walls. A
+                  deterministic alias shields your identity everywhere on confessions, polls, and Q&amp;A.
+                </p>
+              </div>
             </FadeIn>
-            <FadeIn delay={150}>
-              <FeatureCard 
-                icon="🛡️"
-                title="AI Moderated"
-                description="Our advanced AI constantly scans and removes toxic, hateful, or harmful content instantly, keeping the community safe."
-              />
+
+            <FadeIn delay={100} className="md:col-span-3">
+              <div className="vw-card-interactive h-full p-7">
+                <div className="mb-5 flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-emerald-500/15 to-teal-500/15 text-2xl border border-emerald-500/20">
+                  🛡️
+                </div>
+                <h3 className="font-display text-xl font-bold text-vw-text mb-2">
+                  Empathetic AI Shield &amp; Polish
+                </h3>
+                <p className="text-sm text-vw-textMuted leading-relaxed">
+                  Real-time AI analyzes emotional intent—welcoming honest vulnerability while
+                  blocking targeted abuse. AI Polish can even help rephrase heated drafts into safe words.
+                </p>
+              </div>
             </FadeIn>
-            <FadeIn delay={300}>
-              <FeatureCard 
-                icon="⏳"
-                title="Ephemeral"
-                description="Your confessions aren't permanent. Everything on the wall is automatically wiped clean after exactly 12 hours."
-              />
+
+            <FadeIn delay={150} className="md:col-span-2">
+              <div className="vw-card-interactive h-full p-6">
+                <div className="mb-4 flex h-11 w-11 items-center justify-center rounded-2xl bg-fuchsia-500/10 text-xl border border-fuchsia-500/20">
+                  ⏳
+                </div>
+                <h3 className="font-display text-lg font-bold text-vw-text mb-1.5">
+                  12-Hour TTL Purge
+                </h3>
+                <p className="text-xs sm:text-sm text-vw-textMuted leading-relaxed">
+                  Nothing lingers forever. Confessions vanish automatically after 12 hours with zero archives.
+                </p>
+              </div>
+            </FadeIn>
+
+            <FadeIn delay={200} className="md:col-span-2">
+              <div className="vw-card-interactive h-full p-6">
+                <div className="mb-4 flex h-11 w-11 items-center justify-center rounded-2xl bg-blue-500/10 text-xl border border-blue-500/20">
+                  🗳️
+                </div>
+                <h3 className="font-display text-lg font-bold text-vw-text mb-1.5">
+                  Instant Live Polls
+                </h3>
+                <p className="text-xs sm:text-sm text-vw-textMuted leading-relaxed">
+                  Launch community debates or personal dilemmas and watch real-time percentages shift.
+                </p>
+              </div>
+            </FadeIn>
+
+            <FadeIn delay={250} className="md:col-span-2">
+              <div className="vw-card-interactive h-full p-6">
+                <div className="mb-4 flex h-11 w-11 items-center justify-center rounded-2xl bg-amber-500/10 text-xl border border-amber-500/20">
+                  🤖
+                </div>
+                <h3 className="font-display text-lg font-bold text-vw-text mb-1.5">
+                  24/7 VibeBot Companion
+                </h3>
+                <p className="text-xs sm:text-sm text-vw-textMuted leading-relaxed">
+                  Need someone to talk to at 3 AM? VibeBot listens empathetically anytime in private.
+                </p>
+              </div>
             </FadeIn>
           </div>
         </div>
       </section>
 
-      {/* 4. Live Feed Preview */}
-      <section className="py-32 relative overflow-hidden bg-white border-y border-gray-100">
-        <div className="absolute inset-0 bg-gradient-to-br from-violet-50/50 to-pink-50/50 skew-y-2 transform origin-top-left -z-10"></div>
-        
-        <FadeIn>
-          <div className="max-w-4xl mx-auto px-4 text-center mb-16">
-            <h2 className="text-4xl md:text-5xl font-black text-gray-900 mb-6">Happening right now</h2>
-            <p className="text-gray-600 text-xl mb-8">Join thousands of others sharing their stories today.</p>
-          </div>
-        </FadeIn>
+      {/* ── 3. Live Feed Preview ── */}
+      <section className="py-20 sm:py-24">
+        <div className="mx-auto max-w-3xl px-4 sm:px-6">
+          <FadeIn>
+            <div className="text-center mb-12">
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-vw-muted px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-vw-textMuted mb-3">
+                <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 animate-pulse" />
+                Live Feed Snapshot
+              </span>
+              <h2 className="font-display text-3xl sm:text-4xl font-extrabold text-vw-text">
+                Happening right now
+              </h2>
+              <p className="mt-2 text-sm sm:text-base text-vw-textMuted">
+                Real thoughts shared safely in the last 12 hours.
+              </p>
+            </div>
+          </FadeIn>
 
-        <div className="max-w-3xl mx-auto px-4 space-y-6">
-          {previewConfessions.length > 0 ? (
-            previewConfessions.map((c, i) => (
-              <FadeIn key={c.id} delay={i * 150}>
-                <div className="group hover:-translate-y-1 transition-transform duration-300">
-                  <ConfessionCard 
-                    confession={c} 
-                    onUpdate={() => {}} 
-                    onDelete={() => {}} 
-                  />
+          <div className="space-y-6">
+            {previewConfessions.length > 0 ? (
+              previewConfessions.map((c, i) => (
+                <FadeIn key={c.id} delay={i * 100}>
+                  <ConfessionCard confession={c} onUpdate={() => {}} onDelete={() => {}} />
+                </FadeIn>
+              ))
+            ) : (
+              <FadeIn>
+                <div className="vw-card-clean p-12 text-center">
+                  <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-vw-muted text-2xl animate-float">
+                    🤫
+                  </div>
+                  <p className="font-display text-base font-bold text-vw-text">
+                    The wall is calm right now.
+                  </p>
+                  <p className="mt-1 text-xs text-vw-textMuted">
+                    Be the first to break the silence anonymously.
+                  </p>
                 </div>
               </FadeIn>
-            ))
-          ) : (
-            <FadeIn>
-              <div className="p-12 text-center bg-white rounded-3xl border border-gray-100 shadow-sm">
-                <div className="w-16 h-16 bg-gray-50 rounded-full flex items-center justify-center mx-auto mb-4 text-2xl">🤫</div>
-                <p className="text-lg font-medium text-gray-900">The wall is quiet right now.</p>
-                <p className="text-gray-500 mt-2">Be the first to post something anonymously.</p>
-              </div>
-            </FadeIn>
-          )}
-          
-          {/* Featured Community Poll preview if available */}
-          {polls && polls.length > 0 && (
-            <FadeIn delay={300}>
-              <div className="mt-8 space-y-2 text-left">
-                <div className="flex items-center gap-1.5 px-1 text-xs font-bold uppercase tracking-wider text-violet-600">
-                  <span>🗳️</span>
-                  <span>Featured Community Poll</span>
+            )}
+
+            {polls && polls.length > 0 && (
+              <FadeIn delay={200}>
+                <div className="pt-4 space-y-2.5">
+                  <div className="flex items-center gap-2 px-1 text-xs font-bold uppercase tracking-wider text-violet-600 dark:text-violet-400">
+                    <span>🗳️</span>
+                    <span>Featured Live Poll</span>
+                  </div>
+                  <PollCard poll={polls[0]} />
                 </div>
-                <PollCard poll={polls[0]} />
+              </FadeIn>
+            )}
+
+            <FadeIn delay={300}>
+              <div className="pt-8 text-center">
+                <Link
+                  to="/register"
+                  className="vw-btn-secondary px-7 py-3 text-sm rounded-full group"
+                >
+                  <span>Join to Unlock Full Feed &amp; Reply</span>
+                  <svg className="h-4 w-4 transition-transform group-hover:translate-x-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
+                  </svg>
+                </Link>
               </div>
             </FadeIn>
-          )}
-
-          <FadeIn delay={500}>
-            <div className="pt-12 text-center">
-              <Link 
-                to="/register" 
-                className="inline-flex items-center gap-2 text-violet-600 font-bold text-lg hover:text-violet-700 transition"
-              >
-                See all confessions
-                <svg className="w-6 h-6 group-hover:translate-x-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M17 8l4 4m0 0l-4 4m4-4H3" />
-                </svg>
-              </Link>
-            </div>
-          </FadeIn>
+          </div>
         </div>
       </section>
 
-      {/* 5. Bottom CTA */}
-      <section className="py-32 relative overflow-hidden bg-gray-900 text-center">
-        <div className="absolute inset-0 opacity-20">
-          <div className="absolute top-1/2 left-1/4 w-96 h-96 bg-violet-600 rounded-full blur-[120px] mix-blend-screen -translate-y-1/2"></div>
-          <div className="absolute top-1/2 right-1/4 w-96 h-96 bg-pink-600 rounded-full blur-[120px] mix-blend-screen -translate-y-1/2"></div>
-        </div>
-        
-        <div className="relative z-10 max-w-4xl mx-auto px-4">
-          <FadeIn>
-            <h2 className="text-5xl md:text-6xl font-black text-white mb-8">Ready to clear your mind?</h2>
-            <p className="text-xl text-gray-400 mb-12 max-w-2xl mx-auto">Join the most authentic community on the internet. It takes 10 seconds to generate your anonymous alias.</p>
-            <Link
-              to="/register"
-              className="inline-block px-12 py-5 rounded-full bg-gradient-to-r from-violet-500 to-fuchsia-500 text-white font-bold text-xl shadow-[0_0_40px_rgba(139,92,246,0.3)] hover:shadow-[0_0_60px_rgba(139,92,246,0.5)] hover:-translate-y-1 transition-all duration-300"
-            >
-              Join VibeWall Now
-            </Link>
+      {/* ── 4. Clean Bottom CTA Banner ── */}
+      <section className="mx-auto max-w-5xl px-4 pb-20 sm:px-6">
+        <FadeIn>
+          <div className="relative overflow-hidden rounded-[2rem] border border-violet-500/20 bg-gradient-to-br from-indigo-600 via-violet-600 to-fuchsia-600 px-6 py-14 sm:px-12 sm:py-16 text-center text-white shadow-2xl shadow-violet-500/20">
+            <div className="pointer-events-none absolute -top-24 -left-24 h-64 w-64 rounded-full bg-white/10 blur-3xl" />
+            <div className="pointer-events-none absolute -bottom-24 -right-24 h-64 w-64 rounded-full bg-pink-400/20 blur-3xl" />
 
-            <div className="mt-12 flex flex-wrap items-center justify-center gap-6 text-sm text-gray-400">
-              <Link to="/privacy" className="transition hover:text-white underline underline-offset-4">
-                Security & Privacy Architecture
-              </Link>
-              <span>·</span>
-              <Link to="/login" className="transition hover:text-white">
-                Sign In
-              </Link>
-              <span>·</span>
-              <Link to="/register" className="transition hover:text-white">
-                Create Anonymous Account
-              </Link>
+            <div className="relative z-10 mx-auto max-w-2xl">
+              <h2 className="font-display text-3xl sm:text-5xl font-extrabold tracking-tight">
+                Ready to clear your mind?
+              </h2>
+              <p className="mt-4 text-sm sm:text-base text-violet-100 leading-relaxed">
+                Generate your encrypted anonymous identity in seconds. No personal profiles, just real support.
+              </p>
+              <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3">
+                <Link
+                  to="/register"
+                  className="w-full sm:w-auto rounded-full bg-white px-8 py-3.5 text-sm font-bold text-violet-700 shadow-lg transition hover:scale-[1.03] active:scale-[0.98]"
+                >
+                  Create Anonymous Alias
+                </Link>
+                <Link
+                  to="/privacy"
+                  className="w-full sm:w-auto rounded-full border border-white/30 bg-white/10 px-7 py-3.5 text-sm font-semibold text-white backdrop-blur-md transition hover:bg-white/20"
+                >
+                  How Privacy Works
+                </Link>
+              </div>
+
+              <div className="mt-8 flex flex-wrap items-center justify-center gap-5 text-xs text-violet-200/90">
+                <Link to="/rules" className="hover:text-white underline underline-offset-4">
+                  Community Rules
+                </Link>
+                <span>·</span>
+                <Link to="/privacy" className="hover:text-white underline underline-offset-4">
+                  Security Architecture
+                </Link>
+                <span>·</span>
+                <Link to="/login" className="hover:text-white underline underline-offset-4">
+                  Sign In
+                </Link>
+              </div>
             </div>
-          </FadeIn>
-        </div>
+          </div>
+        </FadeIn>
       </section>
-    </div>
-  );
-}
-
-function FeatureCard({ icon, title, description }: { icon: string, title: string, description: string }) {
-  return (
-    <div className="h-full p-10 bg-white rounded-3xl border border-gray-100 hover:border-violet-200 shadow-sm hover:shadow-xl hover:shadow-violet-100 transition-all duration-300">
-      <div className="text-5xl mb-8 bg-gray-50 w-20 h-20 rounded-2xl flex items-center justify-center shadow-inner border border-gray-100">
-        {icon}
-      </div>
-      <h3 className="text-2xl font-bold text-gray-900 mb-4">{title}</h3>
-      <p className="text-gray-600 leading-relaxed text-lg">{description}</p>
     </div>
   );
 }

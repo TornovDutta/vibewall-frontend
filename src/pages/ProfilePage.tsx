@@ -153,19 +153,18 @@ export default function ProfilePage() {
 
   return (
     <div className="mx-auto max-w-4xl px-4 py-8 sm:px-6">
-      {/* ── Breadcrumb & Top Header ── */}
-      <div className="mb-6 flex items-center justify-between">
+      <div className="mb-7 flex items-center justify-between animate-fade-in">
         <div>
-          <h1 className="text-2xl font-extrabold tracking-tight text-vw-text sm:text-3xl">
-            User Profile & Reputation
+          <h1 className="font-display text-2xl font-extrabold tracking-tight text-vw-text sm:text-3xl">
+            Profile &amp; Reputation
           </h1>
           <p className="mt-1 text-xs text-vw-textMuted sm:text-sm">
-            Manage your credentials and monitor your community reputation points.
+            Manage your credentials and monitor your community vibe standing.
           </p>
         </div>
         <Link
           to="/dashboard"
-          className="hidden sm:inline-flex items-center gap-1.5 rounded-xl border border-vw-border bg-vw-surface/80 px-3.5 py-2 text-xs font-semibold text-vw-text shadow-2xs transition hover:border-violet-400 hover:bg-vw-muted/40"
+          className="vw-btn-secondary hidden sm:inline-flex rounded-full px-4 py-2 text-xs"
         >
           <span>Dashboard</span>
           <svg className="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -179,93 +178,88 @@ export default function ProfilePage() {
           <LoadingSpinner />
         </div>
       ) : error ? (
-        <div className="rounded-2xl border border-red-500/30 bg-red-500/10 p-6 text-center text-sm text-red-500">
+        <div className="vw-card-clean border-rose-500/30 bg-rose-500/10 p-6 text-center text-sm text-rose-500">
           {error}
         </div>
       ) : (
         <div className="space-y-6">
 
-          {/* ── Banned Alert Banner (If applicable) ── */}
           {isBanned && (
-            <div className="rounded-2xl border-2 border-red-500/40 bg-red-500/10 p-5 shadow-sm">
+            <div className="vw-card-clean border-2 border-rose-500/40 bg-rose-500/10 p-5 animate-spring-in">
               <div className="flex items-start gap-3">
                 <span className="text-2xl">🚫</span>
                 <div className="flex-1">
-                  <h3 className="text-base font-bold text-red-600 dark:text-red-400">
+                  <h3 className="font-display text-base font-bold text-rose-600 dark:text-rose-400">
                     Account Suspended
                   </h3>
-                  <p className="mt-1 text-xs text-red-700 dark:text-red-300">
+                  <p className="mt-1 text-xs text-rose-700 dark:text-rose-300">
                     <strong>Reason:</strong> {profile?.banReason || 'Points dropped below 0 due to safety violations.'}
                   </p>
-                  <p className="mt-2 text-xs text-red-700/80 dark:text-red-300/80 leading-relaxed">
-                    Posting confessions, comments, and voting in polls are restricted. In accordance with community rules, only platform administrators can review and unban accounts from the Admin Panel.
+                  <p className="mt-2 text-xs text-rose-700/80 dark:text-rose-300/80 leading-relaxed">
+                    Posting confessions, comments, and voting in polls are restricted. Only platform administrators can review and unban accounts from the Admin Panel.
                   </p>
                 </div>
               </div>
             </div>
           )}
 
-          {/* ── Vibe Reputation & Standing Card ── */}
-          <div className="relative overflow-hidden rounded-2xl border border-vw-border bg-vw-card p-6 shadow-sm">
-            {/* Background ambient gradient glow */}
+          {/* Vibe Reputation & Standing Card */}
+          <div className="vw-card-clean relative overflow-hidden p-6 sm:p-7 animate-spring-in">
             <div className="pointer-events-none absolute -right-20 -top-20 h-64 w-64 rounded-full bg-gradient-to-br from-violet-500/15 via-fuchsia-500/10 to-transparent blur-3xl" />
 
             <div className="relative">
               <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-                {/* Identity & Alias */}
                 <div className="flex items-center gap-4">
-                  <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-tr from-violet-600 to-fuchsia-600 text-xl font-extrabold text-white shadow-md">
+                  <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-tr from-indigo-600 via-violet-600 to-fuchsia-600 text-xl font-extrabold text-white shadow-lg shadow-violet-500/20">
                     {firstLetter}
                   </div>
                   <div>
-                    <div className="flex items-center gap-2">
-                      <h2 className="text-lg font-bold text-vw-text">{anonName}</h2>
-                      <span className={`rounded-full border px-2.5 py-0.5 text-xs font-semibold ${tier.badgeClass}`}>
+                    <div className="flex items-center gap-2 flex-wrap">
+                      <h2 className="font-display text-lg font-bold text-vw-text">{anonName}</h2>
+                      <span className={`rounded-full border px-2.5 py-0.5 text-[11px] font-bold ${tier.badgeClass}`}>
                         {tier.title}
                       </span>
                     </div>
-                    <p className="text-xs text-vw-textMuted font-mono">
-                      User ID: {user.id} • Registered as @{profile?.name}
+                    <p className="mt-0.5 text-[11px] text-vw-textMuted font-mono">
+                      @{profile?.name} • ID: {user.id.slice(0, 8)}…
                     </p>
                   </div>
                 </div>
 
-                {/* Score Pill */}
                 <div className="flex flex-col sm:items-end">
-                  <span className="text-[11px] font-bold uppercase tracking-wider text-vw-textMuted">
+                  <span className="text-[10px] font-bold uppercase tracking-wider text-vw-textMuted">
                     Community Vibe Points
                   </span>
-                  <div className="flex items-baseline gap-1 mt-0.5">
-                    <span className="text-3xl font-extrabold tracking-tight text-violet-600 dark:text-violet-400">
+                  <div className="flex items-baseline gap-1 mt-0.5 tabular-nums">
+                    <span className="font-display text-3xl font-black text-violet-600 dark:text-violet-400">
                       {currentPoints}
                     </span>
-                    <span className="text-sm font-semibold text-vw-textMuted">pts</span>
+                    <span className="text-xs font-bold text-vw-textMuted">pts</span>
                   </div>
                 </div>
               </div>
 
-              {/* Reputation Gauge / Bar */}
-              <div className="mt-6 pt-5 border-t border-vw-border">
-                <div className="flex items-center justify-between text-xs mb-1.5 font-medium">
+              <div className="mt-6 pt-5 border-t border-vw-border/70">
+                <div className="flex items-center justify-between text-xs mb-2 font-medium">
                   <span className="text-vw-textMuted">Reputation Health</span>
-                  <span className="font-semibold text-vw-text">
+                  <span className="font-bold text-vw-text tabular-nums">
                     {currentPoints < 0 ? 'Negative (Suspended)' : `${progressPercent}% of baseline goal`}
                   </span>
                 </div>
-                <div className="h-3 w-full overflow-hidden rounded-full bg-vw-muted/60">
+                <div className="h-3 w-full overflow-hidden rounded-full bg-vw-muted">
                   <div
-                    className={`h-full rounded-full transition-all duration-500 ${
+                    className={`h-full rounded-full transition-all duration-700 ease-out ${
                       isBanned || currentPoints < 0
-                        ? 'bg-red-500'
+                        ? 'bg-rose-500'
                         : currentPoints < 50
                         ? 'bg-amber-500'
-                        : 'bg-gradient-to-r from-violet-500 to-emerald-500'
+                        : 'bg-gradient-to-r from-indigo-500 via-violet-500 to-emerald-500'
                     }`}
                     style={{ width: `${Math.max(5, Math.min(100, progressPercent))}%` }}
                   />
                 </div>
-                <div className="mt-2 flex justify-between text-[10px] text-vw-textMuted font-mono">
-                  <span className="text-red-500 font-semibold">&lt; 0 (Ban Threshold)</span>
+                <div className="mt-2.5 flex justify-between text-[10px] text-vw-textMuted font-mono">
+                  <span className="text-rose-500 font-semibold">&lt; 0 (Ban)</span>
                   <span>50 (Caution)</span>
                   <span className="text-emerald-500 font-semibold">100 (Default)</span>
                   <span className="text-violet-500 font-semibold">200+ (Elite)</span>
@@ -274,46 +268,46 @@ export default function ProfilePage() {
             </div>
           </div>
 
-          {/* ── Reputation Rules & Point System Guide ── */}
-          <div className="rounded-2xl border border-vw-border bg-vw-card p-6 shadow-sm">
-            <h3 className="text-sm font-bold uppercase tracking-wider text-vw-text mb-1">
-              How the Vibe Reputation System Works
+          {/* Reputation Rules Guide */}
+          <div className="vw-card-clean p-6 sm:p-7 stagger-enter" style={{ '--stagger-delay': '80ms' } as React.CSSProperties}>
+            <h3 className="font-display text-sm font-bold uppercase tracking-wider text-vw-text mb-1">
+              How Vibe Reputation Works
             </h3>
-            <p className="text-xs text-vw-textMuted mb-4">
-              VibeWall is a supportive space. We encourage vulnerability, sadness, venting, and real confessions, but strictly prohibit hateful harassment and bullying.
+            <p className="text-xs text-vw-textMuted mb-5">
+              VibeWall encourages vulnerability and honest expression while strictly blocking targeted abuse.
             </p>
 
-            <div className="grid gap-3 sm:grid-cols-2">
-              <div className="flex items-start gap-3 rounded-xl border border-emerald-500/20 bg-emerald-500/5 p-3.5">
-                <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-emerald-500/10 text-base text-emerald-500">
+            <div className="grid gap-3.5 sm:grid-cols-2">
+              <div className="flex items-start gap-3 rounded-2xl border border-emerald-500/20 bg-emerald-500/5 p-4">
+                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-emerald-500/15 text-base">
                   💖
                 </span>
                 <div>
                   <h4 className="text-xs font-bold text-emerald-700 dark:text-emerald-400">
-                    +5 Points: Received Likes & Reactions
+                    +5 Points: Likes &amp; Reactions
                   </h4>
                   <p className="mt-0.5 text-[11px] text-vw-textMuted leading-relaxed">
-                    Earn 5 points every time a community member likes or leaves a heart reaction on your confessions or comments.
+                    Earn 5 points whenever someone likes or reacts positively to your confessions or comments.
                   </p>
                 </div>
               </div>
 
-              <div className="flex items-start gap-3 rounded-xl border border-red-500/20 bg-red-500/5 p-3.5">
-                <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-red-500/10 text-base text-red-500">
+              <div className="flex items-start gap-3 rounded-2xl border border-rose-500/20 bg-rose-500/5 p-4">
+                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-rose-500/15 text-base">
                   🛡️
                 </span>
                 <div>
-                  <h4 className="text-xs font-bold text-red-700 dark:text-red-400">
-                    -25 Points: Hate Speech & Malice
+                  <h4 className="text-xs font-bold text-rose-700 dark:text-rose-400">
+                    -25 Points: Hate Speech &amp; Malice
                   </h4>
                   <p className="mt-0.5 text-[11px] text-vw-textMuted leading-relaxed">
-                    The AI Intent Layer flags hateful, insulting, or abusive submissions before they post and penalizes 25 points.
+                    AI Intent Guard blocks abusive drafts before they post and deducts 25 points.
                   </p>
                 </div>
               </div>
 
-              <div className="flex items-start gap-3 rounded-xl border border-amber-500/20 bg-amber-500/5 p-3.5">
-                <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-amber-500/10 text-base text-amber-500">
+              <div className="flex items-start gap-3 rounded-2xl border border-amber-500/20 bg-amber-500/5 p-4">
+                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-amber-500/15 text-base">
                   🚫
                 </span>
                 <div>
@@ -321,13 +315,13 @@ export default function ProfilePage() {
                     Auto-Ban at Negative Points
                   </h4>
                   <p className="mt-0.5 text-[11px] text-vw-textMuted leading-relaxed">
-                    If your points drop below 0, your account is immediately banned across all posting, replying, and polling features.
+                    Dropping below 0 points restricts posting, commenting, and voting automatically.
                   </p>
                 </div>
               </div>
 
-              <div className="flex items-start gap-3 rounded-xl border border-violet-500/20 bg-violet-500/5 p-3.5">
-                <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-violet-500/10 text-base text-violet-500">
+              <div className="flex items-start gap-3 rounded-2xl border border-violet-500/20 bg-violet-500/5 p-4">
+                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-violet-500/15 text-base">
                   👑
                 </span>
                 <div>
@@ -335,39 +329,39 @@ export default function ProfilePage() {
                     Admin Unban Review
                   </h4>
                   <p className="mt-0.5 text-[11px] text-vw-textMuted leading-relaxed">
-                    Once suspended, only platform administrators can review account history and unban accounts via the Admin Panel.
+                    Only platform administrators can review history and restore suspended accounts.
                   </p>
                 </div>
               </div>
             </div>
           </div>
 
-          {/* ── Edit Profile Credentials Form ── */}
-          <div className="rounded-2xl border border-vw-border bg-vw-card p-6 shadow-sm">
-            <h3 className="text-sm font-bold text-vw-text mb-1">
+          {/* Account Credentials */}
+          <div className="vw-card-clean p-6 sm:p-7 stagger-enter" style={{ '--stagger-delay': '140ms' } as React.CSSProperties}>
+            <h3 className="font-display text-sm font-bold text-vw-text mb-1">
               Account Credentials
             </h3>
             <p className="text-xs text-vw-textMuted mb-4">
-              Update your username or reset your password.
+              Update your username or set a new password.
             </p>
 
             <form onSubmit={handleSaveProfile} className="space-y-4 max-w-md">
               <div>
-                <label className="block text-xs font-semibold text-vw-text mb-1">
+                <label className="block text-xs font-semibold text-vw-text mb-1.5">
                   Username
                 </label>
                 <input
                   type="text"
                   value={name}
                   onChange={(e) => setName(e.target.value)}
-                  className="w-full rounded-xl border border-vw-border bg-vw-surface px-3.5 py-2.5 text-xs text-vw-text focus:border-violet-500 focus:outline-none"
+                  className="vw-input text-xs"
                   placeholder="Your username"
                   required
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-vw-text mb-1">
+                <label className="block text-xs font-semibold text-vw-text mb-1.5">
                   New Password <span className="font-normal text-vw-textMuted">(Optional)</span>
                 </label>
                 <input
@@ -375,16 +369,16 @@ export default function ProfilePage() {
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder="Leave blank to keep current"
-                  className="w-full rounded-xl border border-vw-border bg-vw-surface px-3.5 py-2.5 text-xs text-vw-text placeholder-vw-textMuted focus:border-violet-500 focus:outline-none"
+                  className="vw-input text-xs"
                 />
               </div>
 
               {saveMsg && (
                 <div
-                  className={`rounded-xl p-3 text-xs font-medium ${
+                  className={`rounded-2xl p-3 text-xs font-medium ${
                     saveMsg.type === 'ok'
                       ? 'border border-emerald-500/30 bg-emerald-500/10 text-emerald-600 dark:text-emerald-400'
-                      : 'border border-red-500/30 bg-red-500/10 text-red-600 dark:text-red-400'
+                      : 'border border-rose-500/30 bg-rose-500/10 text-rose-600 dark:text-rose-400'
                   }`}
                 >
                   {saveMsg.text}
@@ -394,31 +388,31 @@ export default function ProfilePage() {
               <button
                 type="submit"
                 disabled={saving}
-                className="rounded-xl bg-violet-600 px-5 py-2.5 text-xs font-bold text-white shadow-xs transition hover:bg-violet-700 disabled:opacity-50"
+                className="vw-btn-primary rounded-full px-6 py-2.5 text-xs"
               >
                 {saving ? 'Saving changes…' : 'Save Changes'}
               </button>
             </form>
           </div>
 
-          {/* ── Danger Zone ── */}
-          <div className="rounded-2xl border border-red-500/20 bg-vw-card p-6 shadow-sm">
-            <h3 className="text-sm font-bold text-red-600 dark:text-red-400 mb-1">
+          {/* Danger Zone */}
+          <div className="vw-card-clean border-rose-500/20 p-6 sm:p-7 stagger-enter" style={{ '--stagger-delay': '200ms' } as React.CSSProperties}>
+            <h3 className="font-display text-sm font-bold text-rose-600 dark:text-rose-400 mb-1">
               Danger Zone
             </h3>
             <p className="text-xs text-vw-textMuted mb-4">
-              Permanently delete your account. This action cannot be reversed and all associated confessions will be purged.
+              Permanently delete your account. All associated confessions and data will be permanently purged.
             </p>
 
             {deleteError && (
-              <p className="mb-3 text-xs text-red-500">{deleteError}</p>
+              <p className="mb-3 text-xs text-rose-500">{deleteError}</p>
             )}
 
             <button
               type="button"
               onClick={handleDeleteAccount}
               disabled={deleting}
-              className="rounded-xl border border-red-500/30 bg-red-500/10 px-4 py-2 text-xs font-bold text-red-600 transition hover:bg-red-500/20 disabled:opacity-50"
+              className="rounded-full border border-rose-500/30 bg-rose-500/10 px-5 py-2 text-xs font-bold text-rose-600 dark:text-rose-400 transition hover:bg-rose-500/20 disabled:opacity-50"
             >
               {deleting ? 'Deleting account…' : 'Delete Account Permanently'}
             </button>

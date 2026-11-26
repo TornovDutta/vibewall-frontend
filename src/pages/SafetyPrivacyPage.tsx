@@ -98,11 +98,12 @@ export default function SafetyPrivacyPage() {
           ].map((pillar, i) => (
             <div
               key={i}
-              className="rounded-2xl border border-vw-border bg-vw-card p-5 shadow-xs transition hover:border-violet-300 hover:shadow-md"
+              className="vw-card-interactive p-5 stagger-enter"
+              style={{ '--stagger-delay': `${i * 65}ms` } as React.CSSProperties}
             >
               <span className="text-2xl">{pillar.icon}</span>
-              <h3 className="mt-3 text-sm font-bold text-gray-900 dark:text-white">{pillar.title}</h3>
-              <p className="mt-1.5 text-xs leading-relaxed text-gray-600 dark:text-zinc-400">{pillar.desc}</p>
+              <h3 className="mt-3 font-display text-sm font-bold text-vw-text">{pillar.title}</h3>
+              <p className="mt-1.5 text-xs leading-relaxed text-vw-textMuted">{pillar.desc}</p>
             </div>
           ))}
         </div>

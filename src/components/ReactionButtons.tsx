@@ -20,6 +20,7 @@ export default function ReactionButtons({ confessionId }: Props) {
     relate: 0,
     strength: 0,
   });
+  const [poppedKey, setPoppedKey] = useState<string | null>(null);
   const [reactedList, setReactedList] = useState<string[]>(() => {
     try {
       const saved = localStorage.getItem(`vw_reacted_${confessionId}`);
@@ -45,7 +46,9 @@ export default function ReactionButtons({ confessionId }: Props) {
   }, [confessionId]);
 
   async function handleReact(type: 'hug' | 'heart' | 'relate' | 'strength') {
-    // Optimistic UI update
+    setPoppedKey(type);
+    setTimeout(() => setPoppedKey(null), 400);
+
     setReactions((prev) => ({
       ...prev,
       [type]: (prev[type] || 0) + 1,
@@ -66,15 +69,16 @@ export default function ReactionButtons({ confessionId }: Props) {
       if (updated) setReactions(updated);
       triggerNotificationRefresh();
     } catch {
-      // rollback or keep optimistic
+      // ignore
     }
   }
 
   return (
-    <div className="flex flex-wrap items-center gap-1.5 pt-2">
+    <div className="flex flex-wrap items-center gap-1.5 pt-3">
       {REACTION_CONFIG.map(({ key, label, emoji }) => {
         const count = reactions[key] || 0;
         const hasReacted = reactedList.includes(key);
+        const isPopping = poppedKey === key;
 
         return (
           <button
@@ -82,20 +86,22 @@ export default function ReactionButtons({ confessionId }: Props) {
             type="button"
             onClick={() => handleReact(key)}
             title={`Send a ${label}`}
-            className={`group inline-flex items-center gap-1 rounded-full border px-2.5 py-1 text-xs font-medium transition-all duration-200 active:scale-95 ${
+            className={`group inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-medium transition-all duration-200 active:scale-95 ${
               hasReacted
-                ? 'border-violet-300 bg-violet-50 text-violet-700 shadow-xs dark:border-violet-800/80 dark:bg-violet-950/40 dark:text-violet-300'
-                : 'border-vw-border bg-vw-surface text-gray-600 hover:border-violet-200 hover:bg-violet-50/50 hover:text-gray-900 dark:text-zinc-400 dark:hover:text-zinc-200'
+                ? 'border-violet-500/40 bg-violet-500/10 text-violet-700 shadow-2xs dark:border-violet-500/40 dark:bg-violet-500/15 dark:text-violet-300'
+                : 'border-vw-border/80 bg-vw-surface/70 text-vw-textMuted hover:border-violet-400/50 hover:bg-violet-500/5 hover:text-vw-text'
             }`}
           >
-            <span className="transition-transform group-hover:scale-125">{emoji}</span>
-            <span className="text-[11px]">{label}</span>
+            <span className={`transition-transform duration-200 group-hover:scale-125 ${isPopping ? 'animate-pop' : ''}`}>
+              {emoji}
+            </span>
+            <span className="text-[11px] font-medium">{label}</span>
             {count > 0 && (
               <span
-                className={`ml-0.5 rounded-full px-1.5 py-0.2 text-[10px] font-bold ${
+                className={`ml-0.5 rounded-full px-1.5 py-0.2 text-[10px] font-bold tabular-nums ${
                   hasReacted
-                    ? 'bg-violet-200 text-violet-800 dark:bg-violet-900 dark:text-violet-200'
-                    : 'bg-gray-100 text-gray-700 dark:bg-zinc-800 dark:text-zinc-300'
+                    ? 'bg-violet-600 text-white dark:bg-violet-500'
+                    : 'bg-vw-muted text-vw-textMuted'
                 }`}
               >
                 {count}

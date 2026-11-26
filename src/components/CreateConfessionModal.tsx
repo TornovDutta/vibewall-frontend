@@ -125,30 +125,33 @@ export default function CreateConfessionModal({ onClose, onCreated }: Props) {
   }
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-gray-200/40 p-4 backdrop-blur-sm">
-      <div className="w-full max-w-lg animate-fade-in rounded-2xl border border-vw-border bg-vw-card p-6 shadow-2xl">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 backdrop-blur-md animate-fade-in">
+      <div className="w-full max-w-lg animate-spring-in rounded-3xl border border-vw-border bg-vw-card p-6 shadow-2xl shadow-black/25">
         <div className="mb-4 flex items-center justify-between">
-          <div className="flex items-center gap-2">
-            <h2 className="text-lg font-semibold text-gray-900">New Confession</h2>
-            <span className="rounded-full bg-violet-100 px-2 py-0.5 text-[10px] font-semibold text-violet-700">
-              Disappears in 12h
+          <div className="flex items-center gap-2.5">
+            <h2 className="font-display text-lg font-bold text-vw-text">New Confession</h2>
+            <span className="rounded-full bg-violet-500/15 px-2.5 py-0.5 text-[10px] font-bold text-violet-600 dark:text-violet-300">
+              12h Ephemeral
             </span>
           </div>
-          <button onClick={onClose} className="text-gray-500 transition hover:text-gray-900">
-            <svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <button
+            onClick={onClose}
+            className="flex h-8 w-8 items-center justify-center rounded-full text-vw-textMuted transition hover:bg-vw-muted hover:text-vw-text"
+          >
+            <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
             </svg>
           </button>
         </div>
 
-        <p className="mb-3 text-sm text-gray-600 dark:text-zinc-400">
-          Your confession is completely anonymous and encrypted.{' '}
+        <p className="mb-3.5 text-xs text-vw-textMuted">
+          Your confession is completely anonymous and AES-256 encrypted.{' '}
           <Link
             to="/privacy"
             target="_blank"
-            className="text-violet-600 underline underline-offset-2 hover:text-violet-700 dark:text-violet-400"
+            className="font-semibold text-violet-600 underline underline-offset-2 hover:text-violet-700 dark:text-violet-400"
           >
-            How we protect your safety &rarr;
+            How we protect you &rarr;
           </Link>
         </p>
 
@@ -159,7 +162,7 @@ export default function CreateConfessionModal({ onClose, onCreated }: Props) {
             if (vibeResult) setVibeResult(null);
           }}
           placeholder="What's weighing on your mind? Spill your thoughts safely…"
-          className="mb-2 w-full resize-none rounded-xl border border-vw-border bg-vw-surface px-4 py-3 text-sm text-gray-900 placeholder-gray-400 focus:border-violet-500 focus:outline-none"
+          className="vw-input mb-2.5 resize-none leading-relaxed"
           rows={5}
           autoFocus
         />
@@ -303,17 +306,17 @@ export default function CreateConfessionModal({ onClose, onCreated }: Props) {
           </div>
         )}
 
-        <div className="flex gap-2">
+        <div className="flex gap-2.5 pt-1">
           <button
             onClick={handleSubmit}
             disabled={submitting || !text.trim()}
-            className="flex-1 rounded-xl bg-gradient-to-r from-violet-600 to-fuchsia-600 py-2.5 text-sm font-semibold text-white shadow-md transition hover:opacity-90 disabled:opacity-40"
+            className="vw-btn-primary flex-1 py-2.5 text-sm rounded-2xl"
           >
             {submitting ? 'Posting…' : 'Post Anonymously'}
           </button>
           <button
             onClick={onClose}
-            className="rounded-xl border border-vw-border px-4 text-sm text-gray-700 transition hover:text-gray-900"
+            className="vw-btn-secondary px-5 py-2.5 text-sm rounded-2xl"
           >
             Cancel
           </button>

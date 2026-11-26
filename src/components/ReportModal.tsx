@@ -41,12 +41,15 @@ export default function ReportModal({ context = '', onClose }: Props) {
   }
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-gray-200/40 p-4 backdrop-blur-sm">
-      <div className="w-full max-w-md animate-fade-in rounded-2xl border border-vw-border bg-vw-card p-6 shadow-2xl">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 backdrop-blur-md animate-fade-in">
+      <div className="w-full max-w-md animate-spring-in rounded-3xl border border-vw-border bg-vw-card p-6 shadow-2xl">
         <div className="mb-4 flex items-center justify-between">
-          <h2 className="text-lg font-semibold text-gray-900">Submit Report</h2>
-          <button onClick={onClose} className="text-gray-500 transition hover:text-gray-900">
-            <svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <h2 className="font-display text-lg font-bold text-vw-text">Submit Report</h2>
+          <button
+            onClick={onClose}
+            className="flex h-8 w-8 items-center justify-center rounded-full text-vw-textMuted transition hover:bg-vw-muted hover:text-vw-text"
+          >
+            <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
             </svg>
           </button>
@@ -54,43 +57,43 @@ export default function ReportModal({ context = '', onClose }: Props) {
 
         {success ? (
           <div className="text-center py-6">
-            <div className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-full bg-green-500/20">
-              <svg className="h-6 w-6 text-green-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <div className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-2xl bg-emerald-500/15">
+              <svg className="h-6 w-6 text-emerald-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
               </svg>
             </div>
-            <p className="text-sm text-gray-800">Report submitted. Our team will review it.</p>
+            <p className="text-sm font-medium text-vw-text">Report submitted. Our safety team will review it.</p>
             <button
               onClick={onClose}
-              className="mt-4 rounded-lg bg-violet-600 px-4 py-2 text-sm text-white transition hover:bg-violet-700"
+              className="vw-btn-primary mt-5 px-6 py-2 text-xs rounded-full"
             >
               Done
             </button>
           </div>
         ) : (
           <div className="space-y-4">
-            <p className="text-sm text-gray-700">
+            <p className="text-xs text-vw-textMuted">
               Describe what violates our community guidelines.
             </p>
             <textarea
               value={text}
               onChange={(e) => setText(e.target.value)}
               placeholder="Describe the issue…"
-              className="w-full resize-none rounded-lg border border-vw-border bg-vw-surface px-3 py-2 text-sm text-gray-900 placeholder-gray-600 focus:border-violet-500 focus:outline-none"
+              className="vw-input resize-none"
               rows={5}
             />
-            {error && <p className="text-xs text-red-400">{error}</p>}
-            <div className="flex gap-2">
+            {error && <p className="text-xs font-medium text-rose-500">{error}</p>}
+            <div className="flex gap-2.5">
               <button
                 onClick={handleSubmit}
                 disabled={submitting || !text.trim()}
-                className="flex-1 rounded-lg bg-gradient-to-r from-violet-600 to-fuchsia-600 py-2 text-sm font-medium text-white transition hover:opacity-90 disabled:opacity-40"
+                className="vw-btn-primary flex-1 py-2.5 text-xs rounded-2xl"
               >
                 {submitting ? 'Submitting…' : 'Submit Report'}
               </button>
               <button
                 onClick={onClose}
-                className="rounded-lg border border-vw-border px-4 text-sm text-gray-700 transition hover:text-gray-900"
+                className="vw-btn-secondary px-5 py-2.5 text-xs rounded-2xl"
               >
                 Cancel
               </button>

@@ -13,6 +13,7 @@ import CreateConfessionModal, {
 } from '../components/CreateConfessionModal';
 import LoadingSpinner from '../components/LoadingSpinner';
 import ReportModal from '../components/ReportModal';
+import SkeletonCard from '../components/SkeletonCard';
 import { useAuth } from '../context/AuthContext';
 import type { ConfessionResponse, OwnedReport, QuestionResponse } from '../types';
 import { useNavigate } from 'react-router-dom';
@@ -210,42 +211,44 @@ export default function DashboardPage() {
   ];
 
   return (
-    <div className="min-h-screen bg-vw-bg">
-      <div className="mx-auto max-w-5xl px-4 py-10">
+    <div className="min-h-screen pb-16">
+      <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6">
         {/* Header */}
-        <div className="mb-8 flex items-center justify-between">
+        <div className="mb-8 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 animate-spring-in">
           <div>
-            <h1 className="text-3xl font-bold text-gray-900">Dashboard</h1>
-            <p className="mt-1 text-sm text-gray-500">Welcome back, <span className="text-violet-600 font-medium">{anonName}</span></p>
+            <h1 className="font-display text-2xl sm:text-3xl font-extrabold text-vw-text">Dashboard</h1>
+            <p className="mt-1 text-sm text-vw-textMuted">Welcome back, <span className="text-violet-600 dark:text-violet-400 font-semibold">{anonName}</span></p>
           </div>
           <button
             onClick={() => setShowCreate(true)}
-            className="flex items-center gap-2 rounded-xl bg-gradient-to-r from-violet-600 to-fuchsia-600 px-5 py-2.5 text-sm font-semibold text-white shadow-md transition hover:opacity-90"
+            className="vw-btn-primary rounded-full px-6 py-2.5 text-sm self-start sm:self-auto"
           >
-            <svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4v16m8-8H4" />
+            <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M12 4v16m8-8H4" />
             </svg>
-            Confess
+            New Confession
           </button>
         </div>
 
-        <div className="flex flex-col md:flex-row gap-8">
+        <div className="flex flex-col md:flex-row gap-7">
           {/* Sidebar Tabs */}
           <div className="w-full md:w-64 flex-shrink-0">
-            <div className="flex flex-col gap-1 rounded-2xl border border-vw-border bg-vw-card p-2 shadow-sm">
+            <div className="vw-card-clean flex flex-col gap-1 p-2">
               {tabs.map((t) => (
                 <button
                   key={t.key}
                   onClick={() => setTab(t.key)}
-                  className={`flex items-center justify-between w-full rounded-xl px-4 py-3 text-sm font-medium transition-all ${
+                  className={`flex items-center justify-between w-full rounded-2xl px-4 py-3 text-xs sm:text-sm font-semibold transition-all duration-200 ${
                     tab === t.key
-                      ? 'bg-violet-50 text-violet-700'
-                      : 'text-gray-600 hover:bg-gray-50 hover:text-gray-900'
+                      ? 'bg-gradient-to-r from-indigo-600 to-violet-600 text-white shadow-sm'
+                      : 'text-vw-textMuted hover:bg-vw-muted/60 hover:text-vw-text'
                   }`}
                 >
                   <span>{t.label}</span>
                   {t.badge !== undefined && (
-                    <span className="rounded-full bg-violet-600 px-2 py-0.5 text-[10px] font-bold text-white">
+                    <span className={`rounded-full px-2 py-0.5 text-[10px] font-bold ${
+                      tab === t.key ? 'bg-white/20 text-white' : 'bg-violet-600 text-white'
+                    }`}>
                       {t.badge}
                     </span>
                   )}
@@ -257,44 +260,45 @@ export default function DashboardPage() {
           {/* Tab Content */}
           <div className="flex-1 min-w-0">
             {feedError && (
-              <div className="mb-6 rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-600">
+              <div className="mb-6 rounded-2xl border border-rose-500/30 bg-rose-500/10 p-4 text-sm text-rose-500">
                 {feedError}
               </div>
             )}
             
             {loading ? (
-              <LoadingSpinner />
+              <SkeletonCard count={3} />
             ) : (
-              <div className="animate-fade-in">
+              <div className="animate-spring-in">
                 {tab === 'my' && (
                   <div className="space-y-4">
                     {myConfessions.length === 0 ? (
-                      <div className="rounded-2xl border border-vw-border bg-vw-card p-12 text-center shadow-sm">
+                      <div className="vw-card-clean p-12 text-center">
                         <div className="mb-4 flex justify-center">
-                          <div className="flex h-16 w-16 items-center justify-center rounded-full bg-violet-50">
-                            <svg className="h-8 w-8 text-violet-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                          <div className="flex h-16 w-16 items-center justify-center rounded-3xl bg-violet-500/10 animate-float">
+                            <svg className="h-8 w-8 text-violet-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
                             </svg>
                           </div>
                         </div>
-                        <p className="mb-2 text-lg font-medium text-gray-900">No confessions yet</p>
-                        <p className="mb-6 text-sm text-gray-500">You haven't posted anything to the wall.</p>
+                        <p className="mb-2 font-display text-lg font-bold text-vw-text">No confessions yet</p>
+                        <p className="mb-6 text-xs text-vw-textMuted">You haven&apos;t posted anything to the wall.</p>
                         <button
                           onClick={() => setShowCreate(true)}
-                          className="rounded-xl bg-violet-600 px-6 py-2.5 text-sm font-medium text-white shadow-md transition hover:bg-violet-700"
+                          className="vw-btn-primary rounded-full px-6 py-2.5 text-xs"
                         >
                           Post your first confession
                         </button>
                       </div>
                     ) : (
-                      myConfessions.map((c) => (
-                        <ConfessionCard
-                          key={c.id}
-                          confession={c}
-                          isOwned
-                          onUpdate={handleUpdate}
-                          onDelete={handleDelete}
-                        />
+                      myConfessions.map((c, idx) => (
+                        <div key={c.id} className="stagger-enter" style={{ '--stagger-delay': `${Math.min(idx * 55, 300)}ms` } as React.CSSProperties}>
+                          <ConfessionCard
+                            confession={c}
+                            isOwned
+                            onUpdate={handleUpdate}
+                            onDelete={handleDelete}
+                          />
+                        </div>
                       ))
                     )}
                   </div>
