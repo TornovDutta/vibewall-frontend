@@ -2,49 +2,53 @@
 
 > Anonymous confessions, community opinion polls, and anonymous Q&A. AI-moderated. Ephemeral & safe.
 
-VibeWall is a modern React + TypeScript web application for an anonymous expression and discussion platform. Users can share confessions, participate in live community opinion polls, ask questions to the community or individual user walls, and chat with an empathetic AI companion. The main Live Wall combines confessions, polls, and Q&A into a randomized discovery stream that changes sequence on every page load.
+VibeWall is a modern React 18 + TypeScript + Tailwind CSS web application featuring a **Luminous Glass Bento** interface with smooth spring/stagger animations, full Light & Midnight Dark mode parity, and real-time Groq AI assistance.
 
-**Backend repo:** [TornovDutta/VibeWall](https://github.com/TornovDutta/VibeWall) (Spring Boot + MongoDB + Redis)
+**Backend repo:** [TornovDutta/VibeWall](https://github.com/TornovDutta/VibeWall) (Spring Boot 3.5 + MongoDB Atlas + Redis)
 
 ---
 
-## Features
+## Features & Visual Architecture
+
+### 🎨 Luminous Glass Bento UI & Animations
+- **Unified Design System**: Elevated frosted-glass cards (`vw-card-interactive`, `vw-glass`) layered over an animated `AmbientBackground` aurora mesh, paired with `Plus Jakarta Sans` headings and `Inter` body typography.
+- **Smooth Motion Choreography**:
+  - Spring-in modals and dropdowns (`animate-spring-in`).
+  - Staggered feed item entrance cascades (`stagger-enter`).
+  - Shimmering skeleton loaders (`SkeletonCard`) on Feed, Polls, Q&A, and Dashboard views.
+  - Elastic emoji pop reactions (`animate-pop`) and animated poll percentage bars.
+- **Inline Quick Compose Bar**: Post a Confession, launch a Poll, or ask an Anonymous Q&A directly from the top of the Live Wall.
 
 ### 🌟 Core Experience
-- **Unified Randomized Live Wall**: Confessions, opinion polls, and Q&A questions are combined into a dynamic stream. The feed applies a Fisher-Yates random shuffle on every load/refresh so content discovery is unpredictable and engaging.
-- **Segmented Filter Pills**: Filter the live stream by `✨ All Vibes`, `💬 Confessions`, `🗳️ Polls`, or `❓ Q&A`.
-- **Anonymous Confessions**: Post, edit, and delete confessions; react with emoji vibes; leave supportive feedback comments. Confessions vanish after 12 hours.
-- **Interactive Opinion Polls**: Create public polls with 2–6 custom options; dynamic percentage distribution bars; single-vote enforcement; category badges (`TECH`, `LIFESTYLE`, `CAMPUS`, `DEEP`); poll expiration countdowns.
-- **Anonymous Q&A Walls**:
-  - Ask community questions visible to everyone on the Live Wall.
-  - Ask directed questions to specific user walls (`/wall/:userId`).
-  - Answer questions publicly (showing on wall and live stream) or privately.
-  - Quick shareable wall link with copy-to-clipboard.
-- **Dedicated User Profile & Standing Page (`/profile`)**:
-  - Live **Reputation Points Meter** with standing tiers: *Trusted Vibester (100+ pts)*, *Good Standing (50–99 pts)*, *Caution: Points Low (1–49 pts)*, and *Account Suspended (< 0 pts)*.
-  - Reputation rules explainer (+5 points for received likes, -25 points for AI-blocked hate speech, auto-ban at < 0 points).
-  - Profile credential updates (username, password) and account deletion.
-- **Redesigned Threaded Comment & Reply System**:
-  - Curved connector lines for natural conversation threads.
-  - Deterministic anonymous gradient avatars for every commenter.
-  - "Replying to @Author" tag and highlighted `@mention` pills.
-  - Quick supportive sentiment chips (`💜 You're not alone`, `🫂 Sending hugs`, `✨ Proud of you`, `🙏 Stay strong`, `🙌 Relatable`).
-  - Like heart button with live counters awarding +5 points to the comment author.
-  - Sorting options (`Newest` / `Top Liked`) and `Ctrl+Enter` shortcut.
-- **Redesigned Q&A Question & Reply Cards**:
-  - Connected speech connector linking the question bubble to the responder's answer.
-  - Distinct badges for `🌐 Public Answer` and `🔒 Private Answer`.
-  - Upgraded reply modal with quick starters and public/private card selection.
-- **Admin Governance & Ban Management (`/admin`)**:
-  - **Users & Bans Tab**: Inspect all users, points scores, active/banned status, and ban reasons.
-  - One-click **"Unban User"** action that restores 100 reputation points.
-  - Real-time client error logs feed and live AI diagnostics with round-trip ping tests.
-- **Real-Time In-App Notifications**: Notification bell in the navbar with unread counters for replies, questions, reactions, and feedback.
-- **Floating AI Companion Chatbot**: Global floating chat widget offering supportive, empathetic, non-judgmental conversations powered by an LLM backend.
-- **User Dashboard**: Dedicated dashboard with tabs for `My Confessions`, `My Q&A`, `All Feed`, and `My Reports`.
-- **Safety & Crisis Support Page (`/privacy`, `/security`)**: Dedicated emergency helplines (Tele-MANAS, Vandrevala Foundation, Kiran), safety principles, and platform ethics.
-- **Dark/Light Mode Theme Toggle**: Full system-aware theme switcher with persistent preference.
-- **Deterministic Anonymous Aliases**: Algorithmic generation of friendly aliases and gradient avatars from user IDs (e.g. "Neon Panda", "Velvet Owl").
+- **Unified Randomized Live Wall**: Combines confessions, opinion polls, and Q&A questions into a Fisher-Yates randomized discovery stream with segmented filter pills (`✨ All Vibes`, `💬 Confessions`, `🗳️ Polls`, `❓ Q&A`).
+- **AI Polish & Vibe Check Across All Composers**:
+  - **✨ AI Polish**: Refines grammar and clarity in Confessions, Polls, Q&A, and Comments. If unsafe or insulting wording is detected, displays an amber **Safety Advisory** card with 1-click safe, non-insulting alternative sentences.
+  - **🎯 Vibe Check**: Analyzes emotional tone and checks content safety proactively before posting across Confessions, Polls, and Q&A.
+- **Community Rules Page & Violation Redirection (`/rules`)**:
+  - Details the 5 Core Safety Rules, `-25` point penalties, negative-point bans, and safe vs. unsafe venting examples.
+  - Any submission blocked for safety guidelines (`422`) automatically cancels submission and redirects the user to `/rules?violation=true&reason=...`.
+- **Anonymous Confessions & Threaded Replies**: Curved thread connectors, deterministic gradient avatars, `@mention` pills, supportive sentiment chips, and comment liking (`+5 pts`).
+- **Interactive Opinion Polls**: 2–6 options, animated voting bars, category filters, and creator-only delete controls.
+- **Anonymous Q&A Walls**: 100% masked asker identities for community and targeted wall questions (`/wall/:userId`), with public/private answers and owner-only deletion.
+- **User Profile & Reputation Meter (`/profile`)**: Live reputation gauge (`Trusted Vibester`, `Good Standing`, `Caution`, `Account Suspended`), credentials editor, and account deletion.
+- **Admin Governance Panel (`/admin`)**: User ban/unban management, point adjustments, abuse report moderation, live error logs, and AI ping diagnostics.
+- **Floating VibeBot & Crisis Support (`/privacy`)**: Global empathetic AI chat widget and 24/7 verified mental health helplines.
+
+---
+
+## 📊 Verified Backend API Performance (k6 Load Test)
+
+The client consumes the Spring Boot `/api/v3` backend, validated under a **k6 baseline load test** targeting public read endpoints (`/feed`, `/polls`, `/qa`) up to **50 concurrent virtual users**:
+
+| Metric | Measured Result |
+|---|---|
+| **Requests Completed** | `4,647` (`0%` HTTP failure rate) |
+| **Sustained Throughput** | `25.55 req/s` |
+| **Average Latency** | `571.74 ms` |
+| **Median Latency (P50)** | `520.45 ms` |
+| **P90 / P95 Latency** | `641.18 ms` / `756.17 ms` *(SLA target < 3,000 ms)* |
+| **Maximum Latency** | `6.51 s` *(tail outlier under investigation)* |
+| **Data Transferred** | `8.5 MB` received (`47 KB/s` avg) · `316 KB` sent (`1.7 KB/s` avg) |
 
 ---
 
@@ -52,71 +56,70 @@ VibeWall is a modern React + TypeScript web application for an anonymous express
 
 | Layer | Technology |
 |---|---|
-| **Framework** | React 18 + TypeScript |
+| **Framework** | React 18 + TypeScript 5.4 |
 | **Build Tool** | Vite 5 |
 | **Routing** | React Router DOM 6 |
-| **Styling** | Tailwind CSS 3 (Custom theme tokens, dark mode) |
-| **HTTP Client** | Axios (with automatic JWT interception & silent refresh) |
-| **Icons & Badges** | Native emoji & Tailwind SVG iconography |
+| **Styling & Motion** | Tailwind CSS 3 (Custom CSS variables, keyframes, dark/light tokens) |
+| **Auth** | JWT + Silent Refresh Interceptors & Firebase Google Sign-In |
+| **HTTP Client** | Axios |
 
 ---
 
 ## Project Structure
 
-```
+```text
 src/
-├── api/                      # Axios client + domain API services
-│   ├── client.ts             # Base Axios instance, Bearer attach & token refresh interceptors
-│   ├── auth.ts               # Login, registration, token refresh, logout
-│   ├── confessions.ts        # Confession CRUD & feedback
-│   ├── feed.ts               # Public cached feed
-│   ├── polls.ts              # Opinion polls list, create, vote, delete
-│   ├── qa.ts                 # Community Q&A, wall questions, inbox, replies
-│   ├── notifications.ts      # In-app notifications & unread count
-│   ├── vibes.ts              # Reactions & community pulse stats
-│   ├── reports.ts            # Abuse reporting
-│   ├── users.ts              # Profile update & account deletion
-│   └── admin.ts              # Admin user & report audit endpoints
-├── components/               # Modular UI components
-│   ├── Navbar.tsx            # Responsive navigation, notification bell, theme toggle
-│   ├── ConfessionCard.tsx    # Confession card with feedback & emoji reactions
-│   ├── PollCard.tsx          # Interactive voting card with animated percentage bars
-│   ├── QuestionCard.tsx      # Q&A card with public/private answers & reply actions
-│   ├── DailyVibeCard.tsx     # Daily emotional prompt / inspiration
-│   ├── NotificationBell.tsx  # Notification bell dropdown with badge & read toggles
-│   ├── ChatBot.tsx           # Global floating AI companion chatbot
-│   ├── AskQuestionModal.tsx  # Modal to ask community or wall questions
-│   ├── ReplyQuestionModal.tsx# Modal for wall owners to reply to questions
-│   ├── CreateConfessionModal.tsx # Post confession modal
-│   ├── CreatePollModal.tsx   # Launch opinion poll modal
-│   ├── FeedbackSection.tsx   # Comments & feedback section
-│   ├── ReactionButtons.tsx   # Interactive emoji vibes
-│   ├── ReportModal.tsx       # Flag content modal
-│   ├── ProtectedRoute.tsx    # Route guard by authentication and role
-│   ├── ThemeToggle.tsx       # Light / Dark mode toggle
-│   └── LoadingSpinner.tsx    # Loading state indicator
-├── context/
-│   ├── AuthContext.tsx       # Global auth session, token storage & decoded JWT claims
-│   └── ThemeContext.tsx      # Theme state & HTML class management
+├── api/                         # Axios client + domain API services
+│   ├── client.ts                # Base Axios instance, Bearer attach & token refresh interceptors
+│   ├── ai.ts                    # AI Polish text enhancement endpoint
+│   ├── auth.ts                  # Login, registration, Google OAuth, token refresh, logout
+│   ├── chat.ts                  # VibeBot AI companion endpoints
+│   ├── confessions.ts           # Confession CRUD & feedback
+│   ├── feed.ts                  # Public cached feed
+│   ├── polls.ts                 # Opinion polls list, create, vote, delete
+│   ├── qa.ts                    # Community Q&A, wall questions, inbox, replies
+│   ├── notifications.ts         # In-app notifications & unread count
+│   ├── vibes.ts                 # Daily vibes, Vibe Check & community pulse stats
+│   ├── reports.ts               # Abuse reporting
+│   ├── users.ts                 # Profile update & account deletion
+│   └── admin.ts                 # Admin user, logs, AI telemetry & report audit endpoints
+├── components/
+│   ├── AmbientBackground.tsx    # Global animated aurora background mesh
+│   ├── SkeletonCard.tsx         # Shimmering skeleton card placeholders
+│   ├── Navbar.tsx               # Floating frosted capsule navbar, mobile drawer & dropdown
+│   ├── ConfessionCard.tsx       # Confession card with reactions & threaded replies
+│   ├── PollCard.tsx             # Interactive voting card with animated fill bars
+│   ├── QuestionCard.tsx         # Q&A card with connected thread & public/private tags
+│   ├── DailyVibeCard.tsx        # Glassmorphic daily inspiration card
+│   ├── NotificationBell.tsx     # Notification bell dropdown with badge & read toggles
+│   ├── ChatBot.tsx              # Global floating VibeBot AI companion
+│   ├── AskQuestionModal.tsx     # Anonymous Q&A modal with AI Polish, Vibe Check & /rules guard
+│   ├── ReplyQuestionModal.tsx   # Modal for wall owners to reply with /rules guard
+│   ├── CreateConfessionModal.tsx# Confession modal with AI Polish, Vibe Check & /rules guard
+│   ├── CreatePollModal.tsx      # Poll creator modal with AI Polish, Vibe Check & /rules guard
+│   ├── FeedbackSection.tsx      # Threaded comment & reply composer with inline AI Polish
+│   ├── ReactionButtons.tsx      # Elastic animated emoji reaction chips
+│   ├── ReportModal.tsx          # Content report modal
+│   ├── CrisisSupportModal.tsx   # Verified 24/7 crisis helplines modal
+│   ├── ProtectedRoute.tsx       # Route guard by authentication and role
+│   ├── ThemeToggle.tsx          # Light / Dark mode switcher
+│   └── LoadingSpinner.tsx       # Dual-ring animated loader
 ├── pages/
-│   ├── FeedPage.tsx          # Main Live Wall (randomized mixed feed of confessions, polls, and Q&A)
-│   ├── LandingPage.tsx       # Public hero landing for visitors
-│   ├── PollsPage.tsx         # Dedicated community polls explorer
-│   ├── QAPage.tsx            # Community Q&A feed & personal user walls (/wall/:userId)
-│   ├── ProfilePage.tsx       # User profile, live reputation meter, standing tiers, credentials
-│   ├── DashboardPage.tsx     # User hub (My Confessions, My Q&A, All Feed, Reports)
-│   ├── SafetyPrivacyPage.tsx # Crisis support resources, helplines & safety guide
-│   ├── LoginPage.tsx         # User sign-in
-│   ├── RegisterPage.tsx      # User registration
-│   ├── AdminLoginPage.tsx    # Dedicated admin credentials login
-│   └── AdminPage.tsx         # Moderator & administrator control panel
-├── types/
-│   └── index.ts              # Shared TypeScript interfaces & DTO contracts
-├── utils/
-│   ├── generateAnonName.ts   # Deterministic pseudonym generator
-│   └── events.ts             # Custom DOM events for notification refresh triggers
-├── App.tsx                   # Main router hierarchy & global chatbot attachment
-└── main.tsx                  # React DOM root entry
+│   ├── FeedPage.tsx             # Main Live Wall with Quick Compose & randomized stream
+│   ├── LandingPage.tsx          # Editorial visitor landing with floating hero preview cards
+│   ├── PollsPage.tsx            # Dedicated community polls explorer
+│   ├── QAPage.tsx               # Community Q&A feed & personal user walls (/wall/:userId)
+│   ├── ProfilePage.tsx          # User profile, live reputation gauge & credentials
+│   ├── RulesPage.tsx            # Community Safety Rules & violation redirect landing (/rules)
+│   ├── DashboardPage.tsx        # User hub (My Confessions, My Q&A, All Feed, Reports)
+│   ├── SafetyPrivacyPage.tsx    # Security whitepaper, privacy FAQ & 24/7 crisis helplines
+│   ├── LoginPage.tsx            # User sign-in
+│   ├── RegisterPage.tsx         # User registration
+│   ├── AdminLoginPage.tsx       # Dedicated administrative portal login
+│   └── AdminPage.tsx            # Moderator & administrator control panel
+├── context/                     # AuthContext & ThemeContext
+├── types/                       # Shared TypeScript interfaces & DTO contracts
+└── utils/                       # Alias generator & DOM notification event helpers
 ```
 
 ---
@@ -125,25 +128,25 @@ src/
 
 | Path | Access | Description |
 |---|---|---|
-| `/` | Public | Live Wall — unified randomized stream of confessions, polls, and Q&A |
-| `/polls` | Public | Dedicated opinion polls page with category filters & active polls |
+| `/` | Public | Live Wall (logged in) or Editorial Landing Page (visitor) |
+| `/polls` | Public | Dedicated opinion polls page with category filters & live voting |
 | `/qa` | Authenticated | Anonymous Q&A community feed and personal inbox |
 | `/wall/:userId` | Public | Public Q&A wall of a specific user with answered questions |
-| `/privacy` / `/security` | Public | Safety guidelines, data privacy principles & 24/7 crisis helplines |
+| `/rules` / `/guidelines` | Public | Community Safety Rules, consequences & violation redirect landing |
+| `/privacy` / `/security` | Public | Security architecture, data privacy FAQ & 24/7 crisis helplines |
+| `/profile` | Authenticated (`USER`) | User reputation meter, standing tiers & credentials |
 | `/dashboard` | Authenticated (`USER`) | User dashboard with My Confessions, My Q&A, Reports, and Profile |
-| `/login` | Public | User login |
-| `/register` | Public | User registration |
+| `/login` / `/register` | Public | User authentication & Google Sign-In |
 | `/admin/login` | Public | Dedicated administrative portal login |
-| `/admin` | Authenticated (`ADMIN`) | Moderation queue and user management control room |
+| `/admin` | Authenticated (`ADMIN`) | Moderation queue, user unbans, system logs & AI health monitor |
 
 ---
 
 ## Getting Started
 
 ### Prerequisites
-
 - Node.js 18+
-- npm 9+ (or pnpm / yarn)
+- npm 9+
 - Backend service running on `http://localhost:8080/api/v3` (see [Backend Readme](../Backend/Readme.md))
 
 ### 1. Install dependencies
