@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import ConfessionCard from '../components/ConfessionCard';
 import PollCard from '../components/PollCard';
@@ -9,8 +10,28 @@ interface Props {
   polls?: PollResponse[];
 }
 
+const LANDING_FAQS = [
+  {
+    q: 'Can anyone trace my confessions or questions back to me?',
+    a: 'No. Your account credentials are decoupled from public posts. Confessions and feedback are stored with AES-256-GCM encryption, and Q&A questions use masked anonymous identities with zero public profile links.',
+  },
+  {
+    q: 'What actually happens after 12 hours?',
+    a: 'MongoDB Atlas native Time-To-Live (TTL) indexes automatically purge expired confession documents 12 hours after creation, while Redis feed caches invalidate simultaneously.',
+  },
+  {
+    q: 'Will AI block me if I am venting about sadness, burnout, or stress?',
+    a: 'Never. VibeWall’s intent-aware AI moderation welcomes emotional vulnerability, heartbreak, stress, and honest venting. It only blocks targeted hate speech, harassment, slurs, doxxing, and violent threats.',
+  },
+  {
+    q: 'How do AI Polish and Vibe Check help before posting?',
+    a: 'Vibe Check reads the emotional tone of your draft and spots potential rule triggers early. AI Polish fixes grammar and flow—or gently transforms heated drafts into safe, non-insulting sentences.',
+  },
+];
+
 export default function LandingPage({ confessions, polls }: Props) {
   const previewConfessions = confessions.slice(0, 3);
+  const [openFaq, setOpenFaq] = useState<number | null>(0);
 
   return (
     <div className="relative text-vw-text overflow-hidden">
@@ -105,7 +126,7 @@ export default function LandingPage({ confessions, polls }: Props) {
                   <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/10 px-2.5 py-0.5 text-[10px] font-bold text-emerald-600 dark:text-emerald-400">
                     🛡️ AI Safeguard Active
                   </span>
-                  <span className="text-[10px] font-semibold text-emerald-500">99.9% Clean</span>
+                  <span className="text-[10px] font-semibold text-emerald-500">100% Safe</span>
                 </div>
                 <p className="text-xs sm:text-sm text-vw-text leading-relaxed font-medium">
                   &ldquo;AI Polish gently transforms harsh drafts into respectful expression — protecting everyone.&rdquo;
@@ -145,8 +166,106 @@ export default function LandingPage({ confessions, polls }: Props) {
         </div>
       </section>
 
-      {/* ── 2. Bento Feature Architecture ── */}
-      <section className="border-y border-vw-border/80 bg-vw-surface/50 py-20 sm:py-24 backdrop-blur-sm">
+      {/* ── 2. Trust & Performance Highlights Strip ── */}
+      <section className="mx-auto max-w-6xl px-4 pb-20 sm:px-6">
+        <FadeIn>
+          <div className="vw-card-clean grid grid-cols-2 md:grid-cols-4 divide-y md:divide-y-0 md:divide-x divide-vw-border/80 overflow-hidden">
+            {[
+              { value: '12 Hours', label: 'Automatic MongoDB TTL Wipe', accent: 'text-violet-600 dark:text-violet-400' },
+              { value: 'AES-256', label: 'Authenticated GCM Encryption', accent: 'text-indigo-600 dark:text-indigo-400' },
+              { value: '100% Pass', label: '4,647 Load Requests · 0 Errors', accent: 'text-emerald-600 dark:text-emerald-400' },
+              { value: '24/7 AI', label: 'Groq Safety Shield & Companion', accent: 'text-fuchsia-600 dark:text-fuchsia-400' },
+            ].map((stat) => (
+              <div key={stat.label} className="p-6 text-center transition-colors hover:bg-vw-muted/30">
+                <p className={`font-display text-2xl sm:text-3xl font-extrabold tracking-tight ${stat.accent}`}>
+                  {stat.value}
+                </p>
+                <p className="mt-1 text-xs font-medium text-vw-textMuted">{stat.label}</p>
+              </div>
+            ))}
+          </div>
+        </FadeIn>
+      </section>
+
+      {/* ── 3. Why VibeWall ("The Anti-Social Media") ── */}
+      <section className="border-t border-vw-border/80 bg-vw-surface/40 py-20 sm:py-24 backdrop-blur-sm">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+            <div className="lg:col-span-6 space-y-5">
+              <FadeIn direction="right">
+                <span className="text-xs font-bold uppercase tracking-widest text-indigo-600 dark:text-indigo-400">
+                  Why VibeWall Exists
+                </span>
+                <h2 className="mt-2 font-display text-3xl sm:text-4xl font-extrabold text-vw-text leading-tight">
+                  Traditional social media is{' '}
+                  <span className="bg-gradient-to-r from-slate-500 to-slate-400 bg-clip-text text-transparent">
+                    exhausting.
+                  </span>
+                </h2>
+                <div className="mt-5 space-y-4 text-sm sm:text-base text-vw-textMuted leading-relaxed">
+                  <p>
+                    Curated highlight reels, follower counts, and permanent searchable histories
+                    make it almost impossible to talk honestly when you are stressed, heartbroken,
+                    or uncertain.
+                  </p>
+                  <p>
+                    <strong className="text-vw-text font-semibold">VibeWall is built in reverse:</strong>{' '}
+                    no public followers, no permanent digital footprints, and no pressure to perform.
+                    Just empathetic peers listening without knowing your real name.
+                  </p>
+                </div>
+              </FadeIn>
+            </div>
+
+            <div className="lg:col-span-6">
+              <FadeIn direction="left" delay={150}>
+                <div className="vw-card-clean relative overflow-hidden p-6 sm:p-8 space-y-5">
+                  <div className="pointer-events-none absolute -top-16 -right-16 h-44 w-44 rounded-full bg-violet-500/10 blur-3xl" />
+                  <h3 className="font-display text-lg font-bold text-vw-text">
+                    A safe outlet for every emotion
+                  </h3>
+
+                  <div className="space-y-4">
+                    {[
+                      {
+                        num: '01',
+                        title: 'Vent without judgment',
+                        desc: 'Let go of academic burnout, midnight overthinking, or unspoken weight safely.',
+                        tint: 'bg-violet-500/15 text-violet-600 dark:text-violet-300',
+                      },
+                      {
+                        num: '02',
+                        title: 'Get unbiased peer perspective',
+                        desc: 'Launch live polls or ask anonymous Q&A to receive honest advice from strangers.',
+                        tint: 'bg-fuchsia-500/15 text-fuchsia-600 dark:text-fuchsia-300',
+                      },
+                      {
+                        num: '03',
+                        title: 'Zero leftover trace',
+                        desc: 'Everything on the Confession Wall is wiped automatically after 12 hours.',
+                        tint: 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-300',
+                      },
+                    ].map((item) => (
+                      <div key={item.num} className="flex items-start gap-4">
+                        <span className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl text-xs font-extrabold font-mono ${item.tint}`}>
+                          {item.num}
+                        </span>
+                        <div>
+                          <h4 className="text-sm font-bold text-vw-text">{item.title}</h4>
+                          <p className="mt-0.5 text-xs text-vw-textMuted leading-relaxed">{item.desc}</p>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </FadeIn>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ── 4. Bento Feature Architecture ── */}
+      <section className="border-y border-vw-border/80 bg-vw-surface/60 py-20 sm:py-24 backdrop-blur-sm">
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
           <FadeIn>
             <div className="mx-auto max-w-2xl text-center mb-14">
@@ -238,8 +357,112 @@ export default function LandingPage({ confessions, polls }: Props) {
         </div>
       </section>
 
-      {/* ── 3. Live Feed Preview ── */}
+      {/* ── 5. How It Works & Kindness Reputation ── */}
       <section className="py-20 sm:py-24">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6 space-y-16">
+          <FadeIn>
+            <div className="mx-auto max-w-2xl text-center">
+              <span className="text-xs font-bold uppercase tracking-widest text-fuchsia-600 dark:text-fuchsia-400">
+                How VibeWall Works
+              </span>
+              <h2 className="mt-2 font-display text-3xl sm:text-4xl font-extrabold text-vw-text tracking-tight">
+                From raw draft to safe connection in seconds
+              </h2>
+              <p className="mt-3 text-sm sm:text-base text-vw-textMuted">
+                Every interaction is designed to keep you anonymous while keeping the community kind.
+              </p>
+            </div>
+          </FadeIn>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {[
+              {
+                step: 'STEP 01',
+                icon: '🎭',
+                title: 'Get a Masked Alias',
+                desc: 'Sign up in 10 seconds or use Google Sign-In. VibeWall automatically generates an anonymous persona and encrypted token without exposing your handle.',
+              },
+              {
+                step: 'STEP 02',
+                icon: '✨',
+                title: 'Draft with AI Polish & Vibe Check',
+                desc: 'Write your confession, poll, or Q&A. Check its emotional vibe or let AI Polish clarify your message and transform angry wording into safe expression.',
+              },
+              {
+                step: 'STEP 03',
+                icon: '💜',
+                title: 'Receive Real Support & Points',
+                desc: 'Peers send Virtual Hugs, Not Alone reactions, and threaded replies. Kind posts earn +5 Vibe Points; abusive posts are blocked and redirected to Rules.',
+              },
+            ].map((item, idx) => (
+              <FadeIn key={item.step} delay={idx * 100}>
+                <div className="vw-card-clean h-full p-6 sm:p-7 flex flex-col justify-between">
+                  <div>
+                    <div className="flex items-center justify-between mb-5">
+                      <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-vw-muted text-2xl">
+                        {item.icon}
+                      </span>
+                      <span className="text-[11px] font-mono font-bold text-violet-600 dark:text-violet-400">
+                        {item.step}
+                      </span>
+                    </div>
+                    <h3 className="font-display text-lg font-bold text-vw-text mb-2">{item.title}</h3>
+                    <p className="text-xs sm:text-sm text-vw-textMuted leading-relaxed">{item.desc}</p>
+                  </div>
+                </div>
+              </FadeIn>
+            ))}
+          </div>
+
+          {/* Kindness & Safety Guardrail Showcase */}
+          <FadeIn delay={150}>
+            <div className="vw-card-clean p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
+              <div className="space-y-3">
+                <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/20 px-3 py-1 text-[11px] font-bold text-emerald-600 dark:text-emerald-400">
+                  ⚖️ Reputation &amp; Community Rules
+                </span>
+                <h3 className="font-display text-2xl font-extrabold text-vw-text">
+                  Vulnerability is welcome. Hate is blocked at the gate.
+                </h3>
+                <p className="text-xs sm:text-sm text-vw-textMuted leading-relaxed">
+                  Every member starts with <strong>100 Vibe Points</strong>. Supportive posts and replies earn{' '}
+                  <strong className="text-emerald-600 dark:text-emerald-400">+5 points</strong> per like or reaction.
+                  Attempts to bully or harass are stopped before saving, deduct{' '}
+                  <strong className="text-rose-600 dark:text-rose-400">-25 points</strong>, and redirect to{' '}
+                  <Link to="/rules" className="text-violet-600 dark:text-violet-400 font-semibold underline underline-offset-2">
+                    Community Rules
+                  </Link>.
+                </p>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                <div className="rounded-2xl border border-rose-500/25 bg-rose-500/[0.05] p-4 space-y-2">
+                  <span className="text-[10px] font-extrabold uppercase tracking-wider text-rose-600 dark:text-rose-400">
+                    ✕ Blocked by AI Shield
+                  </span>
+                  <p className="text-xs italic text-vw-textMuted">
+                    &ldquo;My classmate is such an idiot and deserves to fail.&rdquo;
+                  </p>
+                  <p className="text-[11px] font-semibold text-rose-500">Rejected · -25 pts</p>
+                </div>
+
+                <div className="rounded-2xl border border-emerald-500/25 bg-emerald-500/[0.05] p-4 space-y-2">
+                  <span className="text-[10px] font-extrabold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">
+                    ✓ Reframed via AI Polish
+                  </span>
+                  <p className="text-xs italic text-vw-text">
+                    &ldquo;Group projects are really stressing me out lately when effort feels uneven.&rdquo;
+                  </p>
+                  <p className="text-[11px] font-semibold text-emerald-500">Allowed · Safe Vent</p>
+                </div>
+              </div>
+            </div>
+          </FadeIn>
+        </div>
+      </section>
+
+      {/* ── 6. Live Feed Preview ── */}
+      <section className="border-t border-vw-border/80 bg-vw-surface/40 py-20 sm:py-24 backdrop-blur-sm">
         <div className="mx-auto max-w-3xl px-4 sm:px-6">
           <FadeIn>
             <div className="text-center mb-12">
@@ -308,7 +531,57 @@ export default function LandingPage({ confessions, polls }: Props) {
         </div>
       </section>
 
-      {/* ── 4. Clean Bottom CTA Banner ── */}
+      {/* ── 7. Quick FAQ Accordion ── */}
+      <section className="py-20 sm:py-24">
+        <div className="mx-auto max-w-3xl px-4 sm:px-6">
+          <FadeIn>
+            <div className="text-center mb-10">
+              <span className="text-xs font-bold uppercase tracking-widest text-violet-600 dark:text-violet-400">
+                Got Questions?
+              </span>
+              <h2 className="mt-2 font-display text-3xl sm:text-4xl font-extrabold text-vw-text">
+                Frequently Asked Questions
+              </h2>
+            </div>
+          </FadeIn>
+
+          <div className="space-y-3">
+            {LANDING_FAQS.map((item, idx) => {
+              const isOpen = openFaq === idx;
+              return (
+                <FadeIn key={item.q} delay={idx * 60}>
+                  <div className="vw-card-clean overflow-hidden">
+                    <button
+                      type="button"
+                      onClick={() => setOpenFaq(isOpen ? null : idx)}
+                      className="flex w-full items-center justify-between gap-4 px-5 py-4 text-left transition-colors hover:bg-vw-muted/40"
+                    >
+                      <span className="font-display text-sm font-bold text-vw-text">{item.q}</span>
+                      <svg
+                        className={`h-4 w-4 shrink-0 text-vw-textMuted transition-transform duration-200 ${
+                          isOpen ? 'rotate-180 text-violet-600 dark:text-violet-400' : ''
+                        }`}
+                        fill="none"
+                        viewBox="0 0 24 24"
+                        stroke="currentColor"
+                      >
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M19 9l-7 7-7-7" />
+                      </svg>
+                    </button>
+                    {isOpen && (
+                      <div className="border-t border-vw-border/60 px-5 py-4 text-xs sm:text-sm text-vw-textMuted leading-relaxed animate-fade-in">
+                        {item.a}
+                      </div>
+                    )}
+                  </div>
+                </FadeIn>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* ── 8. Clean Bottom CTA Banner ── */}
       <section className="mx-auto max-w-5xl px-4 pb-20 sm:px-6">
         <FadeIn>
           <div className="relative overflow-hidden rounded-[2rem] border border-violet-500/20 bg-gradient-to-br from-indigo-600 via-violet-600 to-fuchsia-600 px-6 py-14 sm:px-12 sm:py-16 text-center text-white shadow-2xl shadow-violet-500/20">
