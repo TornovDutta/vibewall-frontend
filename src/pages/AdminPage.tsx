@@ -209,7 +209,7 @@ export default function AdminPage() {
     try {
       await adminApi.deleteAdminAccount();
       await logout();
-      navigate('/admin/login');
+      navigate('/login');
     } catch { /* ignore */ }
   }
 
@@ -481,7 +481,7 @@ export default function AdminPage() {
             </div>
           </div>
           <button
-            onClick={async () => { await logout(); navigate('/admin/login'); }}
+            onClick={async () => { await logout(); navigate('/login'); }}
             className="mt-3 w-full rounded-lg border border-vw-border px-3 py-1.5 text-xs text-gray-500 transition hover:border-red-500/40 hover:text-red-400"
           >
             Sign out

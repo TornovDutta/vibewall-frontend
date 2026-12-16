@@ -26,7 +26,14 @@ export default function App() {
             {/* Auth pages – no navbar */}
             <Route path="/login" element={<LoginPage />} />
             <Route path="/register" element={<RegisterPage />} />
-            <Route path="/admin/login" element={<AdminLoginPage />} />
+            <Route
+              path="/admin/login"
+              element={
+                <ProtectedRoute role="ADMIN">
+                  <AdminLoginPage />
+                </ProtectedRoute>
+              }
+            />
 
             {/* Admin panel – no shared navbar (has its own sidebar) */}
             <Route

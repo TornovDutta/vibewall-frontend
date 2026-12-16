@@ -7,7 +7,7 @@ import type { AuthUser, UsersRequested } from '../types';
 interface AuthContextValue {
   user: AuthUser | null;
   isLoading: boolean;
-  login: (data: UsersRequested) => Promise<void>;
+  login: (data: UsersRequested, options?: { adminOnly?: boolean }) => Promise<AuthUser | null>;
   loginWithGoogle: (idToken?: string) => Promise<void>;
   register: (data: UsersRequested) => Promise<void>;
   logout: () => Promise<void>;
@@ -61,11 +61,16 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     setIsLoading(false);
   }, []);
 
-  const login = useCallback(async (data: UsersRequested) => {
+  const login = useCallback(async (data: UsersRequested, options?: { adminOnly?: boolean }) => {
     const { jwt, refresh } = await authApi.login(data);
+    const decoded = userFromJWT(jwt);
+    if (options?.adminOnly && decoded?.role !== 'ADMIN') {
+      throw new Error('Access denied. Only administrator accounts can access this portal.');
+    }
     localStorage.setItem(JWT_KEY, jwt);
     localStorage.setItem(REFRESH_KEY, refresh);
-    setUser(userFromJWT(jwt));
+    setUser(decoded);
+    return decoded;
   }, []);
 
   const loginWithGoogle = useCallback(async (token?: string) => {

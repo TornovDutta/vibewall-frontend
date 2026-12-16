@@ -19,8 +19,8 @@ export default function LoginPage() {
     setSubmitting(true);
     setError('');
     try {
-      await login({ name, password });
-      navigate('/');
+      const loggedInUser = await login({ name, password });
+      navigate(loggedInUser?.role === 'ADMIN' ? '/admin' : '/');
     } catch (e: unknown) {
       const err = e as { response?: { data?: { msg?: string; message?: string } } };
       setError(err?.response?.data?.msg ?? err?.response?.data?.message ?? 'Invalid credentials');

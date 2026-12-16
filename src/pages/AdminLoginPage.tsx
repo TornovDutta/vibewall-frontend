@@ -1,21 +1,25 @@
 import { useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, Navigate, useNavigate } from 'react-router-dom';
 import AmbientBackground from '../components/AmbientBackground';
+import LoadingSpinner from '../components/LoadingSpinner';
 import ThemeToggle from '../components/ThemeToggle';
 import { useAuth } from '../context/AuthContext';
 
 export default function AdminLoginPage() {
-  const { login, user } = useAuth();
+  const { login, user, isLoading } = useAuth();
   const navigate = useNavigate();
   const [name, setName] = useState('');
   const [password, setPassword] = useState('');
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState('');
 
-  // Already logged in as admin → go straight to dashboard
-  if (user?.role === 'ADMIN') {
-    navigate('/admin', { replace: true });
-    return null;
+  if (isLoading) {
+    return <LoadingSpinner fullPage />;
+  }
+
+  // Strictly visible ONLY to authenticated ADMIN users
+  if (!user || user.role !== 'ADMIN') {
+    return <Navigate to="/" replace />;
   }
 
   async function handleSubmit(e: React.FormEvent) {
@@ -23,13 +27,11 @@ export default function AdminLoginPage() {
     setSubmitting(true);
     setError('');
     try {
-      await login({ name, password });
-      // login updates the user in context; check role after
-      // We read from the JWT decoded inside AuthContext — re-check via navigation guard
+      await login({ name, password }, { adminOnly: true });
       navigate('/admin', { replace: true });
     } catch (e: unknown) {
-      const err = e as { response?: { data?: { msg?: string; message?: string } } };
-      setError(err?.response?.data?.msg ?? err?.response?.data?.message ?? 'Invalid credentials');
+      const err = e as { message?: string; response?: { data?: { msg?: string; message?: string } } };
+      setError(err?.response?.data?.msg ?? err?.response?.data?.message ?? err?.message ?? 'Invalid credentials');
     } finally {
       setSubmitting(false);
     }
@@ -62,7 +64,9 @@ export default function AdminLoginPage() {
               Admin Portal
             </span>
           </div>
-          <p className="mt-3 text-sm text-vw-textMuted">Restricted access. Authorised personnel only.</p>
+          <p className="mt-3 text-sm text-vw-textMuted">
+            Verified Administrator Session ({user.username}). Re-authenticate or switch admin account.
+          </p>
         </div>
 
         <div className="vw-card-clean p-7 sm:p-8 backdrop-blur-xl">
@@ -109,12 +113,15 @@ export default function AdminLoginPage() {
           </form>
         </div>
 
-        <p className="mt-6 text-center text-sm text-vw-textMuted">
-          Not an admin?{' '}
-          <Link to="/login" className="font-semibold text-violet-600 dark:text-violet-400 transition hover:underline">
-            User login
+        <div className="mt-6 flex items-center justify-center gap-4 text-sm text-vw-textMuted">
+          <Link to="/admin" className="font-semibold text-violet-600 dark:text-violet-400 transition hover:underline">
+            Go to Admin Console →
           </Link>
-        </p>
+          <span>·</span>
+          <Link to="/" className="transition hover:text-vw-text">
+            Back to Feed
+          </Link>
+        </div>
       </div>
     </div>
   );
