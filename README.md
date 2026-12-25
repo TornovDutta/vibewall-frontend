@@ -18,6 +18,27 @@
 
 ---
 
+## Functional Scope
+
+### Frontend Application Scope
+
+| Feature Area | In-Scope Client Capabilities | Guardrails & UX Constraints |
+|---|---|---|
+| **Discovery & Live Wall** | Render Editorial Landing Page for visitors and Fisher-Yates randomized Live Wall for users, with quick compose and filter pills (`All Vibes`, `Confessions`, `Polls`, `Q&A`) | Shimmer `SkeletonCard` placeholders while fetching |
+| **Guided Composers** | Interactive modals for Confessions, Opinion Polls (2–6 options), and Anonymous Q&A with integrated **AI Polish** and **Vibe Check** actions | Automatic `422` interception redirecting users to `/rules?violation=true` |
+| **Threaded Comments & Reactions** | Render curved thread connectors, deterministic alias gradients, `@mention` pills, sorting, inline AI Polish, comment liking, and animated emoji reactions | Optimistic UI state synced with backend point awards |
+| **Personal & Public Walls** | Manage asked/received Q&A threads in `/qa`, view public answered walls at `/wall/:userId`, and track unread notification counts | Asker identity never displayed in UI cards |
+| **Account, Rules & Safety** | Manage reputation gauge and credentials in `/profile`, inspect guidelines in `/rules`, access 24/7 helplines in `/privacy`, and chat via floating **VibeBot** | Queuing Axios `401` refresh interceptor prevents mid-session drops |
+| **Admin Command Center** | Frosted-glass Bento dashboard (`/admin`) for Overview KPIs, Groq AI Diagnostics/ping, filterable Error Logs, Reports triage, Users/Bans, and Admin Settings | Both `/admin` and `/admin/login` restricted by `ProtectedRoute role="ADMIN"` |
+
+### Client Boundaries & Non-Goals
+
+- **No Client-Only Moderation Bypass**: All safety enforcement is authoritative on the backend; frontend AI Polish and Vibe Check act strictly as proactive user guidance.
+- **No Unauthenticated Privileged Views**: Standard users and anonymous visitors cannot access administrative telemetry, error streams, or `/admin/login`.
+- **No Cross-User Poll Deletion**: Delete controls appear exclusively for poll creators or administrators.
+
+---
+
 ## Engineering Impact (XYZ Summary)
 
 All frontend engineering outcomes follow the **X-Y-Z format** (*Accomplished [X] as measured by [Y], by doing [Z]*) using estimated architectural benchmarks:
